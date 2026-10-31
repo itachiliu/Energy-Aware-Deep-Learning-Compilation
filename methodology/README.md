@@ -1,4 +1,4 @@
-# Search, screening and post-window tracking / 检索、筛选与窗口后追踪
+# Search, screening and 2026 preprint tracking / 检索、筛选与 2026 年预印本追踪
 
 ## English
 
@@ -13,9 +13,11 @@ paper are reproducible reconstructions from the keyword families and each
 platform's query syntax. The original search logs are not archived, and the
 per-database hit counts do not correspond directly to the 120 included papers.
 
-**Post-window tracking.** The search window closes in May 2026.
-`2026-preprint-tracking.md` lists the preprints that appeared afterwards
-(MileStone, AutoPass, DualScale) and states how each is treated in the survey.
+**2026 preprint tracking.** The search window closes in May 2026.
+`2026-preprint-tracking.md` lists preprints identified within or after that
+window (MileStone, DualScale and AutoPass) and states how each is treated in the
+survey. All are excluded under criterion (v) until a formal version can be
+verified.
 
 ## 中文
 
@@ -26,5 +28,6 @@ per-database hit counts do not correspond directly to the 120 included papers.
 **检索式。** 论文附录 B 的逐库检索式为按关键词族与各平台检索语法重建的复核版本；
 原始检索日志未存档，逐库命中数不直接对应最终纳入的 120 篇。
 
-**窗口后追踪。** 检索窗口截至 2026 年 5 月。`2026-preprint-tracking.md` 列出此后
-出现的预印本（MileStone、AutoPass、DualScale）及各自的处理方式。
+**2026 年预印本追踪。** 检索窗口截至 2026 年 5 月。`2026-preprint-tracking.md`
+列出窗口内或此后识别到的预印本（MileStone、DualScale、AutoPass）及各自的处理
+方式。这些条目在正式版本可核验前均按排除标准 (v) 处理。

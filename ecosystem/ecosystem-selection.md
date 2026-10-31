@@ -44,7 +44,7 @@
 |---|---|---|
 | vLLM 等 LLM 服务/连续批处理运行时 | 服务期调度、分页与 KV cache 管理 | 决策主体是服务期运行时，不是编译期目标函数（正文 LLM 部署与补充追踪处讨论） |
 | TensorRT-LLM 服务侧优化（补充追踪部分） | 服务期运行时能力 | 正文 L311 将其归入运行时提示/服务期能力，不改变“编译期目标 vs 运行时提示”口径 |
-| MileStone / AutoPass / DualScale（2026 预印本） | 窗口后趋势 | 未正式发表、不满足纳入标准；见 supplements/2026-preprint-tracking.md |
+| MileStone / DualScale / AutoPass（2026 预印本） | 预印本趋势 | 按排除标准 (v) 处理；MileStone 与 DualScale 在窗口内识别，AutoPass 在窗口后识别；见 `methodology/2026-preprint-tracking.md` |
 | torch.compile 的 Dynamo 前端 | 图捕获前端 | 后端决策内核由 TorchInductor 承担，Dynamo 不引入新的代价模型/目标函数 |
 
 ## 5. 结论口径（正文同步）

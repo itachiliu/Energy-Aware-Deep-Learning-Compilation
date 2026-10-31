@@ -21,7 +21,7 @@ index of the material is provided in both languages:
 [`docs/supplementary-material-cn.pdf`](docs/supplementary-material-cn.pdf)（4 页索引）。
 
 材料分八组：0/21 生态表证据、4×4 矩阵计数、文献编码与一致性记录、历史审计、
-独立抽查协议、最小验证实验、检索与筛选计数，以及窗口后的预印本追踪与复现环境。
+独立抽查协议、最小验证实验、检索与筛选计数，以及 2026 年预印本追踪与复现环境。
 
 仓库只保留正文引用的材料与复核结论所需的最小集合：中间工作稿、环境探测脚本、
 未参与论文结果的纯 TensorRT 代码路径，以及被最终版本取代的早期编码轮次均未上传。
@@ -41,7 +41,7 @@ index of the material is provided in both languages:
 | `audit/` | Rule-based historical coding, internal consistency audit, non-author spot-check protocol and sample | Section 3; the transparency statement |
 | `matrix/` | The 4×4 decision-level × mechanism counts, the empty-cell determination and the counting script | Section 3; `tab:matrix-counts` |
 | `ecosystem/` | Row-by-row evidence for the 21 production stacks and the 0/21 result, including excluded candidates | Section 2; Table 2 |
-| `methodology/` | PRISMA stage counts and the post-window preprint tracking list | Figure 2; Section 3 |
+| `methodology/` | PRISMA stage counts and the 2026 preprint tracking list | Figure 2; Section 3 |
 | `experiment/` | Protocol, per-scan result tables, the archived per-run measurement logs, the configuration matrix, the measurement pipeline and the plotting scripts of the small-scale validation experiment | Section 4.1; Table 6; Figures 4–5 |
 
 The repository keeps the material the paper points to together with the
