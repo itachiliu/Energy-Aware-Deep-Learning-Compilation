@@ -1,0 +1,2 @@
+rows in csv: 120   rows parsed from appendix: 120
+mismatches: 0

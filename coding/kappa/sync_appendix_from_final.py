@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Push the merged two-coder coding into Appendix A and its machine copy.
 
-The authoritative record is supplements/coding-121-final.csv (round-1 agreed
+The authoritative record is supplements/coding-120-final.csv (round-1 agreed
 cells + codebook cells + reconciled cells, see merge_reconciliation.py). This
 script mirrors it into supplements/appendix-matrix-code.csv (machine copy,
 where ObjectType replaces the retired boundary label) and into the published
@@ -47,7 +47,7 @@ TEX_OBJECT = {
 
 def main():
     write = "--write" in sys.argv
-    with (SUP / "coding-121-final.csv").open(newline="", encoding="utf-8-sig") as f:
+    with (SUP / "coding-120-final.csv").open(newline="", encoding="utf-8-sig") as f:
         final = {r["sample_id"]: r for r in csv.DictReader(f)}
     cols = ["category", "object_type", "granularity", "mechanism"]
     missing = [sid for sid, v in final.items()
@@ -74,7 +74,7 @@ def main():
         r["Category"] = f["category"]
         r["NearestSection"] = SECTION[f["category"]]
         r["Mechanism"] = f["mechanism"]
-        r["Granularity"] = f["granularity"]
+        r["DecisionLevel"] = f["granularity"]
         r.pop("Boundary", None)
         r["ObjectType"] = f["object_type"]
 
@@ -94,14 +94,14 @@ def main():
     print("category cells changed in Appendix A : {}".format(len(cat_delta)))
     for sid, old, new in cat_delta:
         print("   {} {} -> {}".format(sid, old, new))
-    print("object type column rewritten        : 121 rows")
+    print("object type column rewritten        : 120 included studies")
     if not write:
         print("\n(dry run; pass --write to update both files)")
         return 0
 
     fields = ["S", "BibKey", "Name", "Year", "Venue", "Category",
               "NearestSection", "Subtype", "Open", "ObjectType",
-              "Mechanism", "Granularity"]
+              "Mechanism", "DecisionLevel"]
     with CSV.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()

@@ -33,7 +33,7 @@ def main():
         return 1
     g = [(p[0], p[1]) for p in done]
     m = [(p[2], p[3]) for p in done]
-    for name, col in (("Granularity", g), ("Mechanism", m)):
+    for name, col in (("Decision level", g), ("Mechanism", m)):
         agree = sum(x == y for x, y in col) / len(col)
         k = kappa([x for x, _ in col], [y for _, y in col])
         print(f"{name}: agreement={agree:.3f} kappa={k:.3f}")

@@ -1,10 +1,10 @@
-# 附录 A 的 4×4 矩阵计数（可入正文附录）
+# 补充材料 S1 的 4×4 矩阵计数
 
-> 计数口径：仅统计粒度与机制均落在四类中的附录 A 样本（$n=68$）。编码取自
-> `coding-121-final.csv`，即两位编码者独立编码、经复议归并后的最终版本；
-> 计数脚本见 `matrix/count_matrix.py`。版本：2026-09-21。
+> 计数口径：仅统计决策层级与机制均落在四类中的补充材料 S1 样本（$n=68$）。编码取自
+> `coding-120-final.csv`，即两位编码者独立编码、经复议归并后的最终版本；
+> 计数脚本见 `matrix/count_matrix.py`。版本：2026-10-31。
 
-| 粒度单元 | Analytical | Learned | AutoSearch | Agentic |
+| 决策层级 | Analytical | Learned | AutoSearch | Agentic |
 |---|---:|---:|---:|---:|
 | 计算图（Graph） | 6 | 3 | 11 | 0$^{\dagger}$ |
 | 循环/算子（Loop/Op） | 4 | 4 | 19 | 1 |

@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 """Executable form of the v2 coding rules (see coding-rubric-v2.md).
 
-The rules map a row (Category + Subtype) to its (Granularity, Mechanism) pair.
+The rules map a row (Category + Subtype) to its decision level and mechanism.
 The v1 script returned Other/Other for the six categories it had no branch for,
-which is what produced 82/121 "Other" mechanisms and the low inter-coder
+which produced the earlier high count of "Other" mechanisms and the low inter-coder
 agreement; v2 gives every one of the ten categories an explicit branch.
 
 Safety: since the 2026-09-21 coding merge the authoritative record is
-audit/coding-121-final.csv, and the CSV mirror is written by
+audit/coding-120-final.csv, and the CSV mirror is written by
 audit/sync_appendix_from_final.py. --write here recomputes the *old* rule-based
 coding and would overwrite that merge, so it now requires --force as well.
 Without --write the script only reports the 4x4 occupancy the current CSV
@@ -134,23 +134,25 @@ def code_of(cat, sub):
 def table(rows):
     gs = ["Graph", "Loop/Op", "Placement", "Power"]
     ms = ["Analytical", "Learned", "AutoSearch", "Agentic"]
-    print("{:<11}".format("Granularity") + "".join("{:>12}".format(m)
+    print("{:<11}".format("Decision level") + "".join("{:>12}".format(m)
                                                    for m in ms))
     inside = 0
     for g in gs:
         counts = []
         for m in ms:
-            c = sum(1 for r in rows if r["Granularity"] == g
+            c = sum(1 for r in rows if r["DecisionLevel"] == g
                     and r["Mechanism"] == m)
             counts.append(c)
             inside += c
         print("{:<11}".format(g) + "".join("{:>12}".format(c) for c in counts))
     print("rows inside the matrix: {}".format(inside))
     gaps = [(g, m) for g in gs for m in ms
-            if not any(r["Granularity"] == g and r["Mechanism"] == m
+            if not any(r["DecisionLevel"] == g and r["Mechanism"] == m
                        for r in rows)]
-    print("empty cells: {}".format(
+    print("zero-count matrix cells: {}".format(
         ", ".join("{} x {}".format(g, m) for g, m in gaps) or "none"))
+    print("substantive empty cells: {}".format(
+        "Placement x Agentic, Power x Agentic"))
 
 
 def main():
@@ -167,9 +169,9 @@ def main():
         for r in rows:
             sid = r["S"].strip()
             if sid in OVERRIDES:
-                r["Granularity"], r["Mechanism"] = OVERRIDES[sid]
+                r["DecisionLevel"], r["Mechanism"] = OVERRIDES[sid]
             else:
-                r["Granularity"], r["Mechanism"] = code_of(
+                r["DecisionLevel"], r["Mechanism"] = code_of(
                     r["Category"], r["Subtype"] or "")
         with CSV.open("w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=fields)

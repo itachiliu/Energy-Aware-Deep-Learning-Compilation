@@ -1,4 +1,4 @@
-﻿sample_id,category,object_type,granularity,mechanism
+sample_id,category,object_type,granularity,mechanism
 S01,建模,测量与基准设施,Loop/Op,Analytical
 S02,测量,测量与基准设施,Other,Other
 S03,建模,专用加速器与体系结构,Other,Analytical
@@ -8,10 +8,9 @@ S06,循环层,通用编译栈,Loop/Op,AutoSearch
 S07,循环层,通用编译栈,Loop/Op,AutoSearch
 S08,建模,测量与基准设施,Graph,Learned
 S09,Pareto,专用加速器与体系结构,Other,AutoSearch
-S10,测量,测量与基准设施,Other,Other
 S100,测量,测量与基准设施,Other,Other
-S101,异构,通用编译栈,Placement,Analytical
-S102,功耗,通用编译栈,Power,AutoSearch
+S101,异构,负载与模型层,Placement,Analytical
+S102,功耗,负载与模型层,Power,AutoSearch
 S103,AI4C,通用编译栈,Other,Learned
 S104,AI4C,测量与基准设施,Other,Other
 S105,AI4C,通用编译栈,Loop/Op,Learned
@@ -31,7 +30,7 @@ S117,测量,测量与基准设施,Other,Other
 S118,建模,测量与基准设施,Other,Analytical
 S119,建模,测量与基准设施,Other,Analytical
 S12,图层,通用编译栈,Graph,AutoSearch
-S120,Pareto,通用编译栈,Graph,AutoSearch
+S120,Pareto,负载与模型层,Graph,AutoSearch
 S121,测量,测量与基准设施,Other,Other
 S13,图层,通用编译栈,Graph,AutoSearch
 S14,图层,通用编译栈,Graph,Analytical
@@ -67,8 +66,8 @@ S43,AI4C,通用编译栈,Other,Agentic
 S44,循环层,通用编译栈,Loop/Op,Other
 S45,AI4C,通用编译栈,Other,Agentic
 S46,AI4C,通用编译栈,Other,Learned
-S47,功耗,通用编译栈,Power,AutoSearch
-S48,功耗,通用编译栈,Power,AutoSearch
+S47,功耗,负载与模型层,Power,AutoSearch
+S48,功耗,负载与模型层,Power,AutoSearch
 S49,Pareto,专用加速器与体系结构,Other,AutoSearch
 S50,Pareto,专用加速器与体系结构,Other,Learned
 S51,Pareto,专用加速器与体系结构,Other,AutoSearch
@@ -115,7 +114,7 @@ S91,TinyML,负载与模型层,Other,AutoSearch
 S92,TinyML,负载与模型层,Other,Learned
 S93,TinyML,通用编译栈,Graph,Analytical
 S94,建模,专用加速器与体系结构,Other,Other
-S95,功耗,通用编译栈,Power,Learned
+S95,功耗,负载与模型层,Power,Learned
 S96,测量,测量与基准设施,Other,Other
 S97,建模,专用加速器与体系结构,Power,Analytical
 S98,建模,专用加速器与体系结构,Other,Analytical

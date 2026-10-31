@@ -10,7 +10,7 @@ The script reports, in this order:
   1. rules where the two coders picked different options (needs discussion);
   2. cells whose round-3 choice contradicts the rule the coders agreed on;
   3. cells the two coders still judge differently;
-  4. cells it can write into supplements/coding-121-final.csv (both agree).
+  4. cells it can write into supplements/coding-120-final.csv (both agree).
 
     python repro/apply_adjudication3.py            # report only
     python repro/apply_adjudication3.py --write    # update the final coding
@@ -24,6 +24,7 @@ ROOT = HERE.parent.parent          # repository root
 SUP = HERE.parent                  # ../  = coding/ , where the coding data live
 OUT = HERE                         # reports are written next to this script
 FIELDS = ["category", "granularity", "mechanism", "object_type"]
+EXCLUDED = {"S10"}                 # excluded during full-text assessment
 
 
 def load(path):
@@ -98,23 +99,25 @@ def main():
             key[0], key[1], chosen, implied))
 
     if not write:
-        print("\n(report only; pass --write to update coding-121-final.csv)")
+        print("\n(report only; pass --write to update coding-120-final.csv)")
         return 0
 
-    with (SUP / "coding-121-final.csv").open(newline="", encoding="utf-8-sig") as f:
+    with (SUP / "coding-120-final.csv").open(newline="", encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f))
     by_sid = {r["sample_id"]: r for r in rows}
     applied = 0
     for (sid, field), value in agree:
+        if sid in EXCLUDED or sid not in by_sid:
+            continue
         by_sid[sid][field] = value
         applied += 1
-    with (SUP / "coding-121-final.csv").open("w", newline="", encoding="utf-8-sig") as f:
+    with (SUP / "coding-120-final.csv").open("w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=["sample_id"] + FIELDS)
         w.writeheader()
         for sid in sorted(by_sid):
             w.writerow({k: by_sid[sid].get(k, "")
                         for k in ["sample_id"] + FIELDS})
-    print("\napplied {} agreed cells to supplements/coding-121-final.csv".format(
+    print("\napplied {} agreed cells to supplements/coding-120-final.csv".format(
         applied))
     print("now run: sync_appendix_from_final.py --write ; count_matrix.py")
     return 0

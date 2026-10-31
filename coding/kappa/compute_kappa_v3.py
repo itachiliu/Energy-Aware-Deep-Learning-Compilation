@@ -4,7 +4,7 @@
     supplement inputs:
       coding-sheet-A-v3.csv / coding-sheet-B-v3.csv
       codebook-v3-worked-examples.csv
-    rewrites supplements/coding-121-final.csv with the merged result
+    rewrites supplements/coding-120-final.csv with the merged result
 
     python repro/compute_kappa_v3.py
 """
@@ -17,6 +17,7 @@ ROOT = HERE.parent.parent          # repository root
 SUP = HERE.parent                  # ../  = coding/ , where the coding data live
 OUT = HERE                         # reports are written next to this script
 FIELDS = ["mechanism", "object_type"]
+EXCLUDED = {"S10"}                 # excluded during full-text assessment
 SYNONYM = {"放置": "异构", "边缘": "TinyML"}      # category synonyms from v2
 
 
@@ -52,7 +53,7 @@ def main():
 
     # start the merged coding from the v2 result (category / granularity agreed)
     merged = {}
-    with (SUP / "coding-121-final.csv").open(encoding="utf-8-sig") as f:
+    with (SUP / "coding-120-final.csv").open(encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
             merged[r["sample_id"]] = {k: (v or "").strip()
                                       for k, v in r.items() if k != "sample_id"}
@@ -61,6 +62,8 @@ def main():
     for col in FIELDS:
         va, vb = [], []
         for sid in sorted(a):
+            if sid in EXCLUDED or sid not in merged:
+                continue
             if col in ex.get(sid, ()):
                 continue
             x, y = norm(a[sid].get(col)), norm(b[sid].get(col))
@@ -81,7 +84,7 @@ def main():
             merged.setdefault(e["sample_id"], {})[e["field"]] = e["label"]
 
     cols = ["category", "object_type", "granularity", "mechanism"]
-    out = SUP / "coding-121-final.csv"
+    out = SUP / "coding-120-final.csv"
     with out.open("w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=["sample_id"] + cols)
         w.writeheader()
@@ -95,7 +98,7 @@ def main():
                                                         encoding="utf-8")
     print(text)
     print("")
-    print("updated supplements/coding-121-final.csv "
+    print("updated supplements/coding-120-final.csv "
           "(object_type replaces boundary)")
     return 0
 

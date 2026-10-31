@@ -1,13 +1,14 @@
 # Energy-Aware Deep Learning Compilation — Supplementary Material
 
 Supporting material for the survey
-**"A Survey of Energy-Aware Deep Learning Compilation: From Cost Models to
-Production Compiler Stacks"** (Xincheng HE, Yan LIU).
+**"Energy-Aware Deep Learning Compilation: From Cost Models to Production
+Compiler Stacks"** (Xincheng HE et al.).
 
 The manuscript points to this repository as the home of its supplementary
 material, under the short name "the supplementary repository". A four-page
 index of the material is provided in both languages:
 
+- GitHub: <https://github.com/itachiliu/Energy-Aware-Deep-Learning-Compilation>
 - English: [`docs/supplementary-material-en.pdf`](docs/supplementary-material-en.pdf)
 - 中文：[`docs/supplementary-material-cn.pdf`](docs/supplementary-material-cn.pdf)
 
@@ -19,8 +20,8 @@ index of the material is provided in both languages:
 支撑材料。正文中的补充材料指向本仓库（正文简称"配套 GitHub 仓库"），入口文档为
 [`docs/supplementary-material-cn.pdf`](docs/supplementary-material-cn.pdf)（4 页索引）。
 
-材料分六组：文献编码与一致性记录、独立抽查协议、4×4 矩阵计数、0/18 生态表证据、
-检索与筛选计数，以及最小验证实验的原始数据与作业包。
+材料分八组：0/21 生态表证据、4×4 矩阵计数、文献编码与一致性记录、历史审计、
+独立抽查协议、最小验证实验、检索与筛选计数，以及窗口后的预印本追踪与复现环境。
 
 仓库只保留正文引用的材料与复核结论所需的最小集合：中间工作稿、环境探测脚本、
 未参与论文结果的纯 TensorRT 代码路径，以及被最终版本取代的早期编码轮次均未上传。
@@ -35,13 +36,13 @@ index of the material is provided in both languages:
 | Path | What it contains | Where it supports the paper |
 |---|---|---|
 | `docs/` | Supplementary index document (PDF + LaTeX), Chinese and English | Every pointer to the supplementary repository |
-| `coding/` | Two-coder coding of the 121 included studies, the controlled vocabularies, the disagreement list and the adjudication records | §II-F methodology; the Cohen's κ table; Appendix A |
-| `coding/kappa/` | κ computation, reconciliation merge, appendix synchronisation scripts and their reports | §II-F; reproducibility of Appendix A |
-| `audit/` | Rule-based historical coding, internal consistency audit, non-author spot-check protocol and sample | §II-F; the transparency statement |
-| `matrix/` | The 4×4 granularity × mechanism counts, the empty-cell determination and the counting script | §I; §II-A; `tab:matrix-counts` |
-| `ecosystem/` | Row-by-row evidence for the 18 production stacks and the 0/18 result, including excluded candidates | §II-D; Table 2 |
-| `methodology/` | PRISMA stage counts and the post-window preprint tracking list | Figure 2; §II-E |
-| `experiment/` | Protocol, per-scan result tables, the archived per-run measurement logs, the configuration matrix, the measurement pipeline and the plotting scripts of the small-scale validation experiment | §XIII; Tables 15–16; Figures 10–12 |
+| `coding/` | Two-coder coding of the 120 included studies, the controlled vocabularies, the disagreement list and the adjudication records | Section 3; the Cohen's κ table; supplementary S1 |
+| `coding/kappa/` | κ computation, reconciliation merge, appendix synchronisation scripts and their reports | Section 3; reproducibility of supplementary S1 |
+| `audit/` | Rule-based historical coding, internal consistency audit, non-author spot-check protocol and sample | Section 3; the transparency statement |
+| `matrix/` | The 4×4 decision-level × mechanism counts, the empty-cell determination and the counting script | Section 3; `tab:matrix-counts` |
+| `ecosystem/` | Row-by-row evidence for the 21 production stacks and the 0/21 result, including excluded candidates | Section 2; Table 2 |
+| `methodology/` | PRISMA stage counts and the post-window preprint tracking list | Figure 2; Section 3 |
+| `experiment/` | Protocol, per-scan result tables, the archived per-run measurement logs, the configuration matrix, the measurement pipeline and the plotting scripts of the small-scale validation experiment | Section 4.1; Table 6; Figures 4–5 |
 
 The repository keeps the material the paper points to together with the
 artefacts needed to verify its claims. Intermediate working files, environment
@@ -54,13 +55,13 @@ duplicated here.
 
 ## Key numbers in one place
 
-- **121** included studies, assigned to **10** controlled categories.
-- **0/18** production stacks write energy, power or EDP into the compile-time
+- **120** included studies, assigned to **10** controlled categories.
+- **0/21** production stacks write energy, power or EDP into the compile-time
   objective; the dedicated mapping/DSE control group is 6/6.
-- **4×4** matrix over granularity × mechanism: Graph 20, Loop/Op 28,
+- **4×4** matrix over decision level × mechanism: Graph 20, Loop/Op 28,
   Placement 10, Power 10 (n = 68). Empty cells: Placement × Agentic and
   Power × Agentic.
-- Two-coder Cohen's κ: category 0.77, granularity 0.66, mechanism 0.65,
+- Two-coder Cohen's κ: category 0.77, decision level 0.66, mechanism 0.65,
   object type 0.85. 96 disagreeing units, all resolved through two
   reconciliation rounds and a third criterion-first adjudication round.
 - Small-scale validation experiment: 36 runnable configurations on A100-PCIe,
@@ -75,10 +76,10 @@ python matrix/count_matrix.py
 # merge the reconciliation records into the final coding
 python coding/kappa/merge_reconciliation.py
 
-# push the final coding into Appendix A and its machine-readable mirror
+# push the final coding into supplementary S1 and its machine-readable mirror
 python coding/kappa/sync_appendix_from_final.py --write
 
-# check that the scope section, Appendix A and the counts agree
+# check that the scope section, supplementary S1 and the counts agree
 python audit/audit_scope_appendix_consistency.py
 python audit/crosscheck_appendix.py
 
@@ -95,13 +96,13 @@ The documentation in this repository is bilingual. The two supplementary index
 documents are parallel translations. Data files, column headers and code
 comments follow the language of the coding manual they implement; the controlled
 vocabulary itself is Chinese in `coding/coding-rubric-v3.md` and mirrored in
-English in the paper's Appendix A.
+English in supplementary section S1.
 
 ## Integrity statement
 
 The first-round independent coding records are preserved unmodified. Later
 reconciliation and adjudication steps are recorded in separate files and never
-overwrite the original coder sheets. Empty cells and the 0/18 result are
+overwrite the original coder sheets. Empty cells and the 0/21 result are
 supported by the documented evidence chains rather than by post-hoc rule
 changes.
 

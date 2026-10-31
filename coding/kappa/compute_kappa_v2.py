@@ -8,7 +8,7 @@ Inputs:
 
 Cells fixed by the codebook are excluded, so kappa is computed on the items the
 two coders actually judged independently. Writes repro/kappa-v2-report.txt and
-repro/coding-121-final.csv (agreed cells + codebook cells).
+repro/coding-120-final.csv (agreed cells + codebook cells).
 
     python repro/compute_kappa_v2.py
 """
@@ -21,6 +21,7 @@ ROOT = HERE.parent.parent          # repository root
 SUP = HERE.parent                  # ../  = coding/ , where the coding data live
 OUT = HERE                         # reports are written next to this script
 COLS = ["category", "boundary", "granularity", "mechanism"]
+EXCLUDED = {"S10"}                 # excluded during full-text assessment
 
 # The controlled vocabulary is fixed, but both coders used a synonym for two
 # categories: 放置 for 异构 and 边缘 for TinyML. Counted after normalisation;
@@ -62,6 +63,8 @@ def main():
     for col in COLS:
         va, vb = [], []
         for sid in sorted(a):
+            if sid in EXCLUDED:
+                continue
             if col in ex.get(sid, ()):          # decided by the codebook
                 continue
             x = (a[sid].get(col) or "").strip()
@@ -83,7 +86,7 @@ def main():
         for e in csv.DictReader(f):
             final.setdefault(e["sample_id"], {})[e["field"]] = e["label"]
 
-    out = SUP / "coding-121-final.csv"
+    out = SUP / "coding-120-final.csv"
     fields = ["sample_id"] + COLS
     with out.open("w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -98,7 +101,7 @@ def main():
                                                         encoding="utf-8")
     print(text)
     print("")
-    print("wrote repro/kappa-v2-report.txt and supplements/coding-121-final.csv")
+    print("wrote repro/kappa-v2-report.txt and supplements/coding-120-final.csv")
     print("(blank cells in the final coding mark disagreements to reconcile)")
     return 0
 

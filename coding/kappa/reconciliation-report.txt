@@ -7,5 +7,5 @@ reconciliation merge (round-3 joint resolution)
     round-2 split -> third value  : 1
   cells whose value changed vs the first-author fallback : 17
   round-2 converged cells contradicted by round 3        : 0
-  fully coded rows                : 121 / 121
-    third value: S01 granularity = Loop/Op
+  fully coded historical candidates: 121 / 121 (120 included; S10 excluded)
+    third value: S01 decision level = Loop/Op

@@ -12,6 +12,7 @@ import re
 import sys
 from pathlib import Path
 
+HERE = Path(__file__).resolve().parent
 ROOT = Path(__file__).resolve().parent.parent
 CSV = HERE / "appendix-matrix-code.csv"
 TEX = ROOT / "manuscript" / "appendix-included-studies.tex"
@@ -23,9 +24,21 @@ ROW_RE = re.compile("^(S" + r"\d" + "+)" + r"\s*&(.+?)" + r"\\\\" + r"\s*$",
 # 证据类型 | 能耗 | 开源 | 对象类型 | 纳入理由
 # The machine-readable table stores 开源 under the name "Open"; 审 and 能耗 are
 # not mirrored there.
-COL = {"BibKey": 1, "Name": 2, "Year": 3, "Venue": 4,
-       "Category": 6, "NearestSection": 7, "Subtype": 8,
-       "Open": 10, "ObjectType": 11}
+COL = {
+    "BibKey": 1,
+    "Name": 2,
+    "Year": 3,
+    "Venue": 4,
+    "Category": 6,
+    "DecisionLevel": 7,
+    "Mechanism": 8,
+    "NearestSection": 9,
+    "Evidence": 10,
+    "Energy": 11,
+    "Open": 12,
+    "ObjectType": 13,
+    "Reason": 14,
+}
 
 
 def parse_tex():

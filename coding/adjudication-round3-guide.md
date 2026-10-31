@@ -22,9 +22,9 @@
 | R2 | category | 异构 -> Pareto | 2 | S22 S29 |
 | R3 | category | 循环层 -> AI4C | 2 | S25 S68 |
 | R4 | category | 循环层 -> Pareto | 2 | S56 S57 |
-| R5 | granularity | Other -> Loop/Op | 10 | S41 S42 S43 S45 S46 S78 S85 S86 S106 S108 |
-| R6 | granularity | Other -> Graph | 7 | S79 S80 S81 S82 S89 S91 S92 |
-| R7 | granularity | Loop/Op -> Other | 2 | S74 S76 |
+| R5 | decision level | Other -> Loop/Op | 10 | S41 S42 S43 S45 S46 S78 S85 S86 S106 S108 |
+| R6 | decision level | Other -> Graph | 7 | S79 S80 S81 S82 S89 S91 S92 |
+| R7 | decision level | Loop/Op -> Other | 2 | S74 S76 |
 | R8 | mechanism | Analytical -> AutoSearch | 9 | S15 S18 S19 S30 S32 S64 S66 S90 S102 |
 | R9 | mechanism | AutoSearch -> Learned | 3 | S46 S68 S80 |
 | R10 | object_type | 测量与基准设施 -> 专用加速器与体系结构 | 3 | S35 S97 S98 |
@@ -35,18 +35,18 @@
 
 | 单元 | 字段 | 复议 1 | 复议 2 |
 |---|---|---|---|
-| S01 | granularity | Other | Graph |
+| S01 | decision level | Other | Graph |
 | S02 | object_type | 专用加速器与体系结构 | 测量与基准设施 |
 | S118 | category | 建模 | 测量 |
 | S118 | mechanism | Analytical | Other |
 | S120 | category | Pareto | 功耗 |
-| S120 | granularity | Graph | Power |
+| S120 | decision level | Graph | Power |
 | S21 | category | 循环层 | 建模 |
 | S58 | category | 异构 | 建模 |
-| S58 | granularity | Placement | Loop/Op |
+| S58 | decision level | Placement | Loop/Op |
 | S59 | mechanism | Learned | Other |
 | S64 | category | 图层 | 循环层 |
-| S64 | granularity | Graph | Loop/Op |
+| S64 | decision level | Graph | Loop/Op |
 | S77 | object_type | 专用加速器与体系结构 | 通用编译栈 |
 | S79 | mechanism | Other | Learned |
 | S81 | mechanism | Other | Analytical |
@@ -59,7 +59,7 @@
 ```bash
 # 回收后：校验规则一致性、写入最终编码并刷新附录与计数
 python repro/apply_adjudication3.py              # 只报告分歧
-python repro/apply_adjudication3.py --write      # 写入 coding-121-final.csv
+python repro/apply_adjudication3.py --write      # 写入 coding-120-final.csv
 python repro/sync_appendix_from_final.py --write
 python repro/count_matrix.py
 ```

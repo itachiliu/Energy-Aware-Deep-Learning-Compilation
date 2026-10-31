@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
-"""Recount the 4x4 granularity x mechanism matrix from the final coding.
+"""Recount the 4x4 decision-level x mechanism matrix from the final coding.
 
-Reads coding/coding-121-final.csv, prints the counts and rewrites
+Reads coding/coding-120-final.csv, prints the counts and rewrites
 matrix/matrix-counts-4x4.md.
 
     python matrix/count_matrix.py
 """
 import csv
+from datetime import date
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -19,7 +20,7 @@ LABEL = {"Graph": "计算图（Graph）", "Loop/Op": "循环/算子（Loop/Op）
 
 
 def main():
-    with (CODING / "coding-121-final.csv").open(newline="", encoding="utf-8-sig") as f:
+    with (CODING / "coding-120-final.csv").open(newline="", encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f))
     grid = {(g, m): 0 for g in GRAN for m in MECH}
     for r in rows:
@@ -28,14 +29,15 @@ def main():
     n = sum(grid.values())
 
     lines = [
-        "# 附录 A 的 4×4 矩阵计数（可入正文附录）",
+        "# 补充材料 S1 的 4×4 矩阵计数",
         "",
-        "> 计数口径：仅统计粒度与机制均落在四类中的附录 A 样本（$n={}$）。编码取自"
+        "> 计数口径：仅统计决策层级与机制均落在四类中的补充材料 S1 样本（$n={}$）。编码取自"
         .format(n),
-        "> `coding-121-final.csv`，即两位编码者独立编码、经复议归并后的最终版本；",
-        "> 计数脚本见 `matrix/count_matrix.py`。版本：2026-09-21。",
+        "> `coding-120-final.csv`，即两位编码者独立编码、经复议归并后的最终版本；",
+        "> 计数脚本见 `matrix/count_matrix.py`。版本：{}。".format(
+            date.today().isoformat()),
         "",
-        "| 粒度单元 | " + " | ".join(MECH) + " |",
+        "| 决策层级 | " + " | ".join(MECH) + " |",
         "|---|" + "---:|" * len(MECH),
     ]
     for g in GRAN:

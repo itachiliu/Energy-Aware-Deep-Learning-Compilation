@@ -17,7 +17,7 @@
 | conda | base 在共享目录 `/data/apps/...`，家目录下尚无环境 | 建环境用 venv 路线，绕开 conda 求解 |
 
 TRT 缺失不影响主线：正文要证的“生产级编译栈默认目标是延迟”里，**TorchInductor 本身就是
-0/18 表中的一员**，用它做编译路径的实证比 TRT 更贴题。
+0/21 表中的一员**，用它做编译路径的实证比 TRT 更贴题。
 
 ## 上传
 
@@ -260,4 +260,4 @@ ls -d ~/dlxvenv/lib/python3.13/site-packages/nvidia/*/lib     # 确认 cuDNN 9 �
 | 让 ORT 自己带库（推荐先试） | 确认自检里 `preload_dlls: ok`；若报错，把那一行发我 |
 
 `SKIP_ORT=1` 走的是 torch eager + torch.compile 两条链路，批次二的"编译路径"证据
-仍然成立（Inductor 正是正文 0/18 表里的对象），只是少了 ORT 图优化等级那条轴。
+仍然成立（Inductor 正是正文 0/21 表里的对象），只是少了 ORT 图优化等级那条轴。

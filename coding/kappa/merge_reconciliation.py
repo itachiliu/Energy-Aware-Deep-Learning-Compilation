@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Merge the two coders' reconciliation decisions into the final coding table.
 
-Round 1: coder A and coder B code all 121 samples independently
+Round 1: coder A and coder B code all 120 included studies independently
          (coding-sheet-{A,B}-v2.csv / -v3.csv). Cohen's kappa is computed on
          that round only (repro/compute_kappa_v3.py).
 Round 2: both coders re-read every disagreement cell against the codebook and
@@ -19,7 +19,7 @@ Round 3: the two coders re-adjudicated jointly and filed one final resolution
         res2   第二编码者依编码手册裁定（resolution-2 值）
         strict 仍未收敛的单元留空，不进入任何交叉统计
 
-Rewrites supplements/coding-121-final.csv and prints a coverage report to
+Rewrites supplements/coding-120-final.csv and prints a coverage report to
 repro/reconciliation-report.txt.
 """
 import argparse
@@ -33,6 +33,7 @@ SUP = HERE.parent                  # ../  = coding/ , where the coding data live
 OUT = HERE                         # reports are written next to this script
 COLS = ["category", "object_type", "granularity", "mechanism"]
 FIELDS = ["category", "granularity", "mechanism", "object_type"]
+EXCLUDED = {"S10"}                 # excluded during full-text assessment
 RES = {
     "res1": SUP / "reconciliation-resolution-1-full.csv",
     "res2": SUP / "reconciliation-resolution-2.csv",
@@ -66,12 +67,14 @@ def merge_final(rec1, rec2):
         adopted[tag].append(k)
     changed = [k for k in split if r3[k] != r1[k]]
 
-    with (SUP / "coding-121-final.csv").open(newline="", encoding="utf-8-sig") as f:
+    with (SUP / "coding-120-final.csv").open(newline="", encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f))
     by_sid = {r["sample_id"]: r for r in rows}
     for (sid, field), value in r3.items():
+        if sid in EXCLUDED or sid not in by_sid:
+            continue
         by_sid[sid][field] = value
-    with (SUP / "coding-121-final.csv").open("w", newline="", encoding="utf-8-sig") as f:
+    with (SUP / "coding-120-final.csv").open("w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=["sample_id"] + COLS)
         w.writeheader()
         for sid in sorted(by_sid):
@@ -123,7 +126,7 @@ def main():
     converged = {k for k in r1 if r1[k] == r2[k]}
     divergent = sorted(set(r1) - converged)
 
-    with (SUP / "coding-121-final.csv").open(newline="", encoding="utf-8-sig") as f:
+    with (SUP / "coding-120-final.csv").open(newline="", encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f))
 
     by_sid = {r["sample_id"]: r for r in rows}
@@ -144,7 +147,7 @@ def main():
                 row[field] = r1[key] if args.tie_break == "res1" else r2[key]
                 stats["adjudicated"] += 1
 
-    with (SUP / "coding-121-final.csv").open("w", newline="", encoding="utf-8-sig") as f:
+    with (SUP / "coding-120-final.csv").open("w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=["sample_id"] + COLS)
         w.writeheader()
         for r in rows:

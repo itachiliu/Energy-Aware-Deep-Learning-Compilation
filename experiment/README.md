@@ -30,7 +30,7 @@ by precision, kernel selection and memory-access profile.
 | `batch2_5models_results.csv` | Aggregated second-batch results, the complete configuration matrix quoted in the paper |
 | `data/` | Per-scan result tables and summaries, `environment-snapshots.md`, and `raw-measurement-logs.zip` holding the 117 per-run measurement logs |
 | `job/` | The measurement pipeline: the two SLURM entry points and the Python modules they call |
-| `scripts/` | Plotting scripts for Figures 10–12 |
+| `scripts/` | Plotting scripts for Figures 4–5 |
 | `scan_latex_fragment.tex` | The table fragment used in the paper |
 | `README-cn.md` | The original Chinese description of the package |
 
@@ -75,7 +75,7 @@ H3：跨编译栈或编译决策的能耗差异可被精度、内核选择与访
 | `batch2_5models_results.csv` | 批次二聚合结果，即正文引用的完整配置矩阵 |
 | `data/` | 各轮结果表与摘要、`environment-snapshots.md`，以及汇总 117 份逐次测量日志的 `raw-measurement-logs.zip` |
 | `job/` | 测量流水线：两个 SLURM 入口及其调用的 Python 模块 |
-| `scripts/` | 图 10--12 的绘图脚本 |
+| `scripts/` | 图 4--5 的绘图脚本 |
 | `scan_latex_fragment.tex` | 正文使用的表格片段 |
 | `README-cn.md` | 作业包最初的完整中文说明 |
 

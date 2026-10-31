@@ -20,11 +20,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 MANUSCRIPT = ROOT / "manuscript"   # manuscript sources are not shipped in this repository
 SUP = HERE
+CODING = ROOT / "coding"
 
 
 def load_coding():
-    with (SUP / "coding-121-final.csv").open(newline="",
-                                              encoding="utf-8-sig") as f:
+    with (CODING / "coding-120-final.csv").open(newline="",
+                                               encoding="utf-8-sig") as f:
         return {r["sample_id"]: r for r in csv.DictReader(f)}
 
 
@@ -39,7 +40,12 @@ def plain_key(value):
 
 
 def main():
-    tex = (MANUSCRIPT / "article-cn.tex").read_text(encoding="utf-8")
+    article_files = [
+        path for path in MANUSCRIPT.rglob("*.tex")
+        if path.name not in {"appendix-included-studies.tex"}
+    ]
+    tex = "\n".join(path.read_text(encoding="utf-8")
+                    for path in article_files)
     appendix_tex = (MANUSCRIPT / "appendix-included-studies.tex").read_text(
         encoding="utf-8")
     bib = (MANUSCRIPT / "ref.bib").read_text(encoding="utf-8")
@@ -47,7 +53,7 @@ def main():
     rows = load_appendix()
 
     cited = collections.Counter()
-    for group in re.findall(r"\\cite\{([^}]*)\}", tex):
+    for group in re.findall(r"\\(?:cite|nocite)\{([^}]*)\}", tex):
         for key in group.split(","):
             cited[key.strip()] += 1
     bib_keys = set(re.findall(r"@\w+\{([^,]+),", bib))
@@ -68,7 +74,7 @@ def main():
         for col, field in (("Category", "category"),
                            ("ObjectType", "object_type"),
                            ("Mechanism", "mechanism"),
-                           ("Granularity", "granularity")):
+                           ("DecisionLevel", "granularity")):
             if row[col] != want[field]:
                 problems.append(("coding mismatch " + col, sid,
                                  row[col] + " vs " + want[field]))
@@ -82,7 +88,7 @@ def main():
     print("Appendix A rows            : {}".format(len(rows)))
     print("category counts            : {}".format(dict(groups["category"])))
     print("object type counts         : {}".format(dict(groups["object_type"])))
-    print("granularity counts         : {}".format(dict(groups["granularity"])))
+    print("decision-level counts      : {}".format(dict(groups["granularity"])))
     print("mechanism counts           : {}".format(dict(groups["mechanism"])))
 
     caption = re.search(r"各类计数依次为 ([0-9、]+) 篇", appendix_tex)

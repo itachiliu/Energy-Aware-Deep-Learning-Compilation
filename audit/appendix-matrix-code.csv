@@ -1,4 +1,4 @@
-﻿S,BibKey,Name,Year,Venue,Category,NearestSection,Subtype,Open,ObjectType,Mechanism,Granularity
+S,BibKey,Name,Year,Venue,Category,NearestSection,Subtype,Open,ObjectType,Mechanism,DecisionLevel
 S01,yang\_method\_2017,Yang 等：A Method to Estimate the Energy Consumption of Deep Neural Networks,2017,Asilomar,建模,\S\ref{sec:modeling},解析估计,否,测量与基准设施,Analytical,Loop/Op
 S02,ghose2021mensa,Boroumand 等：Google Neural Network Models for Edge Devices,2021,PACT,测量,\S\ref{sec:measurement},真机实测,否,测量与基准设施,Other,Other
 S03,wu\_accelergy\_2019,Wu 等：Accelergy,2019,ICCAD,建模,\S\ref{sec:modeling},解析模型,是,专用加速器与体系结构,Analytical,Other
@@ -8,7 +8,6 @@ S06,chen\_learning\_2018,Chen 等：AutoTVM / Learning to Optimize Tensor Progra
 S07,zheng\_ansor\_2020,Zheng 等：Ansor,2020,OSDI,循环层,\S\ref{sec:loop},学习代价模型,是,通用编译栈,AutoSearch,Loop/Op
 S08,zhang2021nnmeter,Zhang 等：nn-Meter,2021,MobiSys,建模,\S\ref{sec:modeling},学习代价模型,是,测量与基准设施,Learned,Graph
 S09,palomero2025compileraware,Palomero Bernardo 等：Compiler-aware AI Hardware Design for Edge Devices,2025,EdgeSys,Pareto,\S\ref{sec:pareto},编译器感知建模,否,专用加速器与体系结构,AutoSearch,Other
-S10,kang2025edgegpu,Kang 等：Evaluation of GPU-Accelerated Edge Platforms for Stochastic Simulations,2025,Mathematics,测量,\S\ref{sec:measurement},真机实测,否,测量与基准设施,Other,Other
 S11,yang2025energyroofline,Verhelst 等：How to Keep Pushing ML Accelerator Performance? Know Your Rooflines!,2025,IEEE JSSC,建模,\S\ref{sec:modeling},概念模型,否,专用加速器与体系结构,Analytical,Other
 S12,shi2023welder,Shi 等：WELDER,2023,OSDI,图层,\S\ref{sec:graph},机制设计,是,通用编译栈,AutoSearch,Graph
 S13,jia\_taso\_2019,Jia 等：TASO,2019,SOSP,图层,\S\ref{sec:graph},机制设计,是,通用编译栈,AutoSearch,Graph
