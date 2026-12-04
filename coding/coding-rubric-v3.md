@@ -1,65 +1,61 @@
-# 编码规则 v3（对象类型字段 + 机制归属补充）
+# Coding rubric v3
 
-本文件替代 v2 的第 4 节（`核心／桥接／前沿`），并在 v2 基础上补充两条机制归属
-规则。v2 的其余部分（判定顺序、`Other` 判据、决策层级定义、类别裁决表）继续有效。
+This rubric replaces Section 4 of [v2](coding-rubric-v2.md) with object type
+and adds two mechanism rules. The v2 coding order, `Other` rules,
+decision-level definitions and category criteria continue to apply.
 
-## 一、用"对象类型"替换"边界"
+## 1. Object type
 
-v2 的 `核心／桥接／前沿` 把**对象类型**（通用编译栈／专用加速器／测量设施）与
-**在本文中的重要性**混在一个字段里。重要性天然主观：两位编码者在 39 项上分歧，
-κ 仅 0.463。v3 改为只编码对象类型，四值互斥、可机械判定。
+The former core, bridge and frontier field mixed the study object with its
+importance to the review. The independent coders disagreed on 39 items and
+κ was 0.463. In v3, code the object of the methodological contribution.
 
-| 取值 | 判据 | 典型例子 |
-|---|---|---|
-| `通用编译栈` | 对象是通用或生产级编译、运行时或 IR 栈 | TVM、TASO、DNNFusion、MLIR、ONNX Runtime |
-| `专用加速器与体系结构` | 对象是专用加速器、数据流架构、ISA 或硬件设计空间 | Timeloop、Accelergy、Eyeriss、ReGate、CoSA |
-| `测量与基准设施` | 对象是能耗测量方法、基准或报告规范 | MLPerf 系列、RAPL、Chaytan、ACT |
-| `负载与模型层` | 对象是模型架构、压缩方法或端侧负载本身 | MCUNet、SparseGPT、NeurIPS 的量化工作 |
+| Object type | Criterion | Examples |
+| --- | --- | --- |
+| Compiler stack | A general-purpose or production compiler, runtime or IR stack | TVM, TASO, DNNFusion, MLIR, ONNX Runtime |
+| Accelerator | A dedicated accelerator, dataflow architecture, ISA or hardware design space | Timeloop, Accelergy, Eyeriss, ReGate, CoSA |
+| Measurement | An energy measurement method, benchmark or reporting convention | MLPerf, RAPL, Chaytan, ACT |
+| Model layer | A model architecture, compression method or deployment workload | MCUNet, SparseGPT, quantization work |
 
-判定只看"这篇工作在研究什么对象"，不评它在本综述里有多重要。若一篇工作同时涉及
-两类对象，按其**方法学贡献所依附的对象**判定：例如在通用编译器上实现、但服务于
-专用加速器映射的工作，记 `专用加速器与体系结构`；给出通用测量方法但只在某类负载上
-验证的，记 `测量与基准设施`。
+When a study spans two types, choose the object to which its contribution
+belongs. A dedicated accelerator mapping method implemented in a
+general-purpose compiler belongs to Accelerator. A general measurement
+method evaluated on one workload belongs to Measurement. The former bridge
+group corresponds primarily to the Accelerator and Measurement categories.
+Historical CSVs preserve the original labels.
 
-与正文的关系：v2 里"桥接样本"的说法对应本字段中 `专用加速器与体系结构` 与
-`测量与基准设施` 两类，正文相应表述一并更新。
+## 2. Mechanism precedence
 
-## 二、机制归属补充规则
+**M1.** Code a contribution to search, scheduling or autotuning as
+`AutoSearch` even if it contains an analytical or learned cost model. Use
+`Analytical` or `Learned` when the cost model is itself an independent
+contribution.
 
-### M1：搜索框架优先于其内部模型
+| Examples | Code | Contribution |
+| --- | --- | --- |
+| Ansor, MetaSchedule, AutoPhase, FlexTensor, Hidet | `AutoSearch` | Search framework |
+| nn-Meter, NeuralPower, NeurstrucEnergy | `Learned` | Reusable learned cost model |
+| Timeloop, ZigZag, Mind Mappings | `AutoSearch` | Search of the mapping space |
 
-若论文的方法学贡献是**搜索、调度或自动调优框架本身**，记 `AutoSearch`，即使该框架
-内部使用学习型或解析式代价模型。只有当**代价模型本身**构成论文的独立贡献时才记
-`Analytical` 或 `Learned`。
+**M2.** Use `Other` for representation, abstraction or infrastructure with
+neither a model nor search. Use `Analytical` when the study provides an
+analytical estimate of cost, energy or performance, or a systematic decision rule.
 
-| 例子 | 记 | 理由 |
-|---|---|---|
-| Ansor、MetaSchedule、AutoPhase、FlexTensor、Hidet | `AutoSearch` | 贡献是搜索框架，代价模型是内部组件 |
-| nn-Meter、NeuralPower、NeurstrucEnergy | `Learned` | 贡献是可复用的学习型代价模型 |
-| Timeloop、ZigZag、Mind Mappings | `AutoSearch` | 贡献是映射空间的搜索 |
+| Examples | Code |
+| --- | --- |
+| TACO, Sparse Abstract Machine, MLIR sparse tensor support | `Other` |
+| Accelergy, layer-wise energy estimation, LLMCarbon, AccelWattch | `Analytical` |
 
-### M2：`Other` 与 `Analytical` 的分界
+## 3. Scope of recoding
 
-纯表示、抽象或基础设施工作（编译器后端的表示层、稀疏张量代数、lowering 支持）既不
-提出代价模型也不执行搜索，记 `Other`；但只要论文给出**解析式的开销、能耗或性能估计**
-或成体系的规则化判定，就记 `Analytical`。
-
-| 例子 | 记 | 理由 |
-|---|---|---|
-| TACO、Sparse Abstract Machine、MLIR 稀疏张量支持 | `Other` | 表示与基础设施，无模型无搜索 |
-| Accelergy、逐层能耗估计、LLMCarbon、AccelWattch | `Analytical` | 给出解析式估计 |
-
-## 三、本轮重编范围
-
-类别与决策层级的 κ 已达 0.772 与 0.659，本轮**只重编机制与对象类型两列**，共
-118 个单元格 × 2 列。两张表内容相同、两列全空，`prefilled` 列标出的单元格由
-codebook 决定，跳过不填。
-
-填完运行：
+At this stage category and decision-level κ were 0.772 and 0.659. The two
+independent sheets reopened only mechanism and object type, with 118 cells
+per field in the working sheets. Leave the prefilled worked examples
+unchanged. The [coding guide](README.md) identifies the archived inputs.
 
 ```bash
-python repro/compute_kappa_v3.py
+python coding/kappa/compute_kappa_v3.py
 ```
 
-输出机制与对象类型的 N、一致率与 Cohen's κ，并更新 `supplements/coding-120-final.csv`。
-达标线仍是 0.6。
+The script reports sample size, agreement and Cohen's κ for both fields.
+The calibration target remained κ ≥ 0.6.

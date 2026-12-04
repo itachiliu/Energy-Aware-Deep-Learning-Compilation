@@ -1,99 +1,92 @@
-# 编码规则 v2（可操作版）
+# Coding rubric v2
 
-用途：供两位编码者逐条判定使用，替代只按类别给默认值的旧规则（v1）。v1 的问题
-是把"四类决策层级/机制不匹配"的记录一律写成 `Other`，导致大量记录机制为 `Other`，
-两位编码者在机制上的一致率仅 43.8%（κ=0.29）。
+This rubric was used for independent assessment after v1 assigned `Other`
+whenever a category did not suggest a default code for each axis. Under v1,
+mechanism agreement was 43.8% (κ = 0.29).
 
-## 0. 判定顺序
+## 0. Coding order
 
-每篇按 1→4 的顺序判定。决策层级与机制是两个**独立维度**，都必须给出取值。
+1. Identify the mechanism used to choose precision, a schedule, a placement,
+   a power state or a code transformation.
+2. Code the object of that decision as a computation graph, a loop or
+   operator, placement, or a power state. Decision level and mechanism are
+   independent fields.
+3. Assign one of the ten categories based on the contribution. Resolve
+   category conflicts using Section 3.
+4. For historical v2 records, use Section 4 to code the role in the survey.
+   The [v3 rubric](coding-rubric-v3.md) replaces this field with object type.
 
-1. **机制**：文献是否提出或使用下列任一机制来产生一个决策（选精度、选调度、选
-   放置、选功耗状态、选代码变换）？——解析模型 / 学习型模型 / 自动搜索 /
-   agentic 或 LLM 策略。
-2. **决策层级**：该机制（或该文献的主要工作）作用的**对象**是计算图、循环与算子、
-   设备放置，还是功耗状态？
-3. **类别**：按论证功能归入十类之一，冲突时查 §3 的裁决表。
-4. **边界**：按该文献在正文中承担的角色判定，见 §4。
+## 1. When to use Other
 
-## 1. `Other` 的判定
+`Other` means inapplicable. For the mechanism field, it covers studies that
+neither introduce nor apply one of the four mechanisms, including benchmarks,
+measurement protocols, manually implemented library kernels, representation
+and lowering infrastructure, and hardware modeling with no compiler decision.
+For the level field, it covers topics outside the four compiler decision
+objects, including measurement methods, data sets, end-to-end simulation
+infrastructure, architectural modeling and carbon accounting.
 
-`Other` 是"不适用"，不是"不确定"。只有下列情形才写 `Other`：
+| Mechanism used | Code |
+| --- | --- |
+| Bayesian or evolutionary search, MILP, design-space exploration or schedule search | `AutoSearch` |
+| Reinforcement learning or neural networks for placement, vectorization or precision | `Learned` |
+| An analytical model used to predict energy or latency and to select a configuration | `Analytical` |
+| An LLM or an agent that generates code, rewrites it or selects passes | `Agentic` |
 
-- **机制 = Other**：文献既不提出也不使用四类机制。典型：基准与测量方法、纯手工
-  库级 kernel 实现、纯数据表示／lowering 基础设施、不面向编译决策的架构级建模。
-- **决策层级 = Other**：工作对象不落在四类编译决策之内。典型：测量方法论、数据集、端到端仿真
-  基础设施、体系结构与碳足迹建模。
+## 2. Definitions
 
-以下情形**必须**记入具体机制，不得记 `Other`：
+| Decision level | Definition |
+| --- | --- |
+| `Graph` | A choice at computation graph level, including fusion, graph rewriting, graph-level rematerialization or precision assignment. The choice itself must operate on the graph. |
+| `Loop/Op` | Tiling, scheduling, kernel generation or loop vectorization for a loop nest or operator. A library call by itself does not imply a loop-level optimization decision. |
+| `Placement` | Assignment of an operator, subgraph or model to a device or partition. Portability across backends alone does not supply a placement decision. |
+| `Power` | Selection of frequency, voltage, a power cap or a power-gating state. Measuring power alone does not constitute a state decision. |
+| `Other` | None of the four decision objects applies. |
 
-| 情形 | 应记 |
-|---|---|
-| 用贝叶斯／进化／MILP 等做设计空间或调度搜索 | `AutoSearch` |
-| 用强化学习或神经网络驱动放置、向量化、精度选择 | `Learned` |
-| 用解析式代价模型预测能耗／延迟并据此决策 | `Analytical` |
-| 用 LLM／agent 生成或改写代码、选择 pass | `Agentic` |
+| Mechanism | Definition |
+| --- | --- |
+| `Analytical` | An analytical or white-box cost model or a systematic rule-based decision |
+| `Learned` | A learned cost model, reinforcement-learning policy or neural predictor |
+| `AutoSearch` | Search such as ILP, Bayesian optimization, evolutionary search or autotuning |
+| `Agentic` | Compiler decisions driven by an LLM or agent |
+| `Other` | None of the four mechanisms applies |
 
-## 2. 决策层级与机制的定义
+## 3. Category conflicts
 
-**决策层级**
+| Conflict | Decision criterion |
+| --- | --- |
+| Modeling / Pareto | Use Modeling when the cost model is the contribution, and Pareto when the work contributes a multi-objective trade-off or frontier search. |
+| Pareto / Measurement | Use Pareto for trade-off and frontier methods, and Measurement for a measurement method, benchmark or reporting convention. |
+| Pareto / Power | Use Pareto for a multi-objective method, and Power when the focus is DVFS or power-cap orchestration. |
+| Modeling / Measurement | Use Modeling for a new model or estimator, and Measurement for a measurement method or a comparison of such methods. |
+| Modeling / Loop | Use Modeling for a reusable cost model, and Loop for a specific scheduling or code generation system. |
+| Graph / Pareto | Use Graph for graph transformations or rewrite search, and Pareto for multi-objective trade-offs. |
+| Modeling / AI4C | Use Modeling for a cost model, and AI4C for learning- or LLM-driven compiler decision methods. |
+| Modeling / Sparse | Use Modeling for an energy or performance model, and Sparse for compiler support for sparsity. |
 
-| 取值 | 定义 | 常见误判 |
-|---|---|---|
-| `Graph` | 作用对象是计算图：算子融合、图重写、图级重物化、图级精度指派 | 把"用到了图"当作图级优化；只有决策发生在图这一层才算 |
-| `Loop/Op` | 作用对象是循环嵌套或单个算子：tiling、调度、内核生成、循环级向量化 | 把只在算子内生效的库调用当作循环级优化 |
-| `Placement` | 决定算子/子图/模型在哪一个设备或分区上执行 | 把"跨后端适配"当作放置；必须存在**位置决策** |
-| `Power` | 决定频率、电压、功率上限或电源门控状态 | 把"测了功耗"当作功耗状态优化；必须有**状态决策** |
-| `Other` | 以上皆不适用 | — |
+## 4. Historical scope labels
 
-**机制**
+| English label | Criterion |
+| --- | --- |
+| Core | Main methodological evidence for a section, concerning a general-purpose or production compiler stack or its direct support |
+| Bridge | Relevant methodological evidence from dedicated accelerator mapping/DSE, architectural modeling or measurement infrastructure, or work partly within scope |
+| Frontier | Trend or outside-window evidence without a role in the chapter's methodological argument |
 
-| 取值 | 定义 |
-|---|---|
-| `Analytical` | 解析式／白盒代价模型或规则化判定 |
-| `Learned` | 学习型代价模型、强化学习策略、神经预测器 |
-| `AutoSearch` | 以搜索算法（含 ILP、贝叶斯优化、进化算法、自动调优）求解 |
-| `Agentic` | LLM／agent 驱动的编译决策 |
-| `Other` | 以上皆不适用 |
+The scope label reflects the role in the article, independent of publication
+date. Framework documentation used to establish the ecosystem is outside the
+statistical sample. The raw coding sheets retain the original labels.
 
-## 3. 类别裁决表
+## 5. Calibration
 
-针对两位编码者实际出现分歧的组合，逐条给出裁决口径：
+Review each disputed field in the calibration sheet, record the agreed value
+and rationale, and add recurrent decision rules to the rubric. Recode the
+corpus and rerun the agreement computation. The calibration target was κ ≥ 0.6
+for each field. See the [coding guide](README.md) for the archived sheets and
+scripts.
 
-| 分歧 | 裁决 |
-|---|---|
-| 建模 vs Pareto | 核心贡献是**代价模型本身** → 建模；核心是**多目标权衡方法或前沿遍历** → Pareto |
-| Pareto vs 测量 | 给出权衡方法与前沿遍历 → Pareto；给出测量方法、基准或报告规范 → 测量 |
-| Pareto vs 功耗 | 核心是多目标权衡 → Pareto；核心是功耗状态（DVFS／功率上限）编排 → 功耗 |
-| 建模 vs 测量 | 提出模型或估计器 → 建模；提出测量方法或对既有测量方法做比较 → 测量 |
-| 建模 vs 循环层 | 贡献是可复用的**代价模型** → 建模；贡献是具体的**调度或代码生成系统** → 循环层 |
-| 图层 vs Pareto | 在图上做等价变换或重写搜索 → 图层；做多目标权衡 → Pareto |
-| 建模 vs AI4C | 贡献是代价模型 → 建模；贡献是学习／LLM 驱动的编译决策方法 → AI4C |
-| 建模 vs 稀疏 | 贡献是能耗／性能模型 → 建模；贡献是稀疏性的编译支持 → 稀疏 |
+## 6. Relationship to v1
 
-## 4. 边界判据
-
-三者互斥，判据是**该文献在正文中承担什么角色**，与发表年份、技术新旧无关。
-
-| 取值 | 判据 |
-|---|---|
-| `核心` | 构成某一章节方法论证据的主线，且对象属通用／生产级编译栈或其直接支撑 |
-| `桥接` | 为方法学价值纳入，但对象是专用加速器 mapping/DSE、体系结构建模或测量基础设施，不属通用编译栈；或仅部分落在本文范围 |
-| `前沿` | 仅作趋势观察或窗口外补充，未进入任何章节的方法论论证 |
-
-常见误判：把"新发表"当作前沿（应以角色而非年份判定）；把"对象是专用加速器"当作
-核心（应记桥接）；把用于界定生态的框架文档记入边界（其不属统计样本）。
-
-## 5. 校准流程
-
-1. 打开 `calibration-sheet.csv`，其中列出两轮编码在四个字段上的全部分歧；
-2. 逐条判定并填写 `agreed` 列；每条一致的裁决理由写进 `note`；
-3. 若某条新规则被反复用到，先补进本文件再继续；
-4. 校准完成后按 v2 规则全量重编，运行
-   `python repro/compute_kappa_two_coder.py` 重算 κ；
-5. 目标：四个字段的 κ 均不低于 0.6。未达标时，重复第 1–3 步。
-
-## 6. 与旧版的关系
-
-v1 报出的"类别 κ=0.87、边界 κ=0.79"在独立复核下未能复现（实测类别 κ=0.706、
-边界 κ=0.258）。v2 起，正文只报告可复现的一致性数值，并如实说明编码轮次与规则修订。
+Independent rechecking did not reproduce the v1 values of 0.87 for category
+and 0.79 for scope. The recheck found 0.706 and 0.258, respectively. From v2,
+the reported agreement values are tied to the documented independent coding
+round and the applicable rubric.

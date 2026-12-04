@@ -1,6 +1,4 @@
-# Search, screening and 2026 preprint tracking / 检索、筛选与 2026 年预印本追踪
-
-## English
+# Search and screening
 
 **Current flow.** [Combined stage counts](prisma_counts-through-2026-11.csv)
 give the May baseline, June–November update and combined counts shown in
@@ -21,11 +19,5 @@ Supplement S2 gives the query families and platform-specific syntax.
 the preprint decisions for the May baseline. The update ledger records decisions
 through November using formally published or accepted versions for inclusion.
 
-## 中文
-
-**筛选流程。** [合并阶段计数](prisma_counts-through-2026-11.csv) 对应正文图 2。
-5 月基线识别 252 条记录并纳入 120 篇，详见[基线计数](prisma_counts.csv)。
-6–11 月的[筛选记录](update_2026-06-01_2026-11-30.csv)包含 31 条定向公开检索记录
-和 2 条 ACM Digital Library 原生检索记录，最终新增 11 篇。合并后纳入 131 篇，
-截止日期为 2026 年 11 月 30 日。补充材料 S2 保留关键词族和逐平台复核检索式。
-[预印本追踪](2026-preprint-tracking.md)留存 5 月基线的判定。
+The [publication index](../coding/literature-links.md) links the included
+records to publisher or official proceedings pages.

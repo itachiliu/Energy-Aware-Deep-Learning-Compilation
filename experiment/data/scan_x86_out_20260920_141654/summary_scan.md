@@ -1,10 +1,10 @@
-# 编译决策空间扫描汇总
+# Compilation decision-space scan
 
-> 每(模型,后端,精度,batch,图优化)含多次重复(rep)，下表为跨重复均值±std。
-> 能耗口径：J/inf(总)含静态；J/inf(净)扣除 idle；一个推理单元=一次 batch 调用。
-> static% = idle/平均功耗。
+> Each model, backend, precision, batch size and optimization level has repeated measurements. The table reports mean ± standard deviation.
+> Gross energy includes static power. Net energy subtracts idle power. Energy is per batch call.
+> Static share is idle power divided by mean power.
 
-| model | backend | prec | batch | opt | lat_ms | p95_ms | qps | P_w | idle_w | J/inf(总) | J/inf(净) | EDP | static% |
+| model | backend | prec | batch | opt | lat_ms | p95_ms | qps | P_w | idle_w | J/inf (gross) | J/inf (net) | EDP | static% |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | mobilenetv3_large | ort-cuda | fp32 | b1 | 0 | 1.407 ± 0.006 | 1.535 | 710.4 | 94.17 | 59.32 | 0.132520 ± 0.000748 | 0.049049 | 0.000186486 | 63.0 |
 | mobilenetv3_large | ort-cuda | fp32 | b1 | 1 | 1.376 ± 0.028 | 1.490 | 726.9 | 94.75 | 58.87 | 0.130330 ± 0.002008 | 0.049345 | 0.000179348 | 62.1 |
@@ -39,18 +39,18 @@
 | resnet18 | torch-eager | fp32 | b1 | - | 1.967 ± 0.034 | 2.103 | 508.3 | 85.98 | 57.67 | 0.169148 ± 0.002281 | 0.055696 | 0.000332841 | 67.1 |
 | resnet18 | torch-eager | fp32 | b16 | - | 2.001 ± 0.025 | 2.139 | 499.6 | 246.09 | 57.03 | 0.492414 ± 0.009292 | 0.378283 | 0.000985414 | 23.2 |
 
-## 延迟最优 vs 能耗最优（跨配置，按模型×batch）
+## Latency and energy optima across configurations by model and batch size
 
-- mobilenetv3_large b1: 延迟最优=mobilenetv3_large | ORT-CUDA | fp32 | b1 | opt=all，能耗最优=mobilenetv3_large | ORT-CUDA | fp32 | b1 | opt=all → H2 未观察到
-- mobilenetv3_large b16: 延迟最优=mobilenetv3_large | ORT-CUDA | fp32 | b16 | opt=basic，能耗最优=mobilenetv3_large | torch.compile | fp16 | b16 → H2 支持(延迟最优≠能耗最优)
-- resnet18 b1: 延迟最优=resnet18 | ORT-CUDA | fp32 | b1 | opt=all，能耗最优=resnet18 | ORT-CUDA | fp32 | b1 | opt=all → H2 未观察到
-- resnet18 b16: 延迟最优=resnet18 | torch.compile | fp16 | b16，能耗最优=resnet18 | torch.compile | fp16 | b16 → H2 未观察到
+- mobilenetv3_large b1: Best latency: mobilenetv3_large | ORT-CUDA | fp32 | b1 | opt=all · Lowest energy: mobilenetv3_large | ORT-CUDA | fp32 | b1 | opt=all → same optimum in this group
+- mobilenetv3_large b16: Best latency: mobilenetv3_large | ORT-CUDA | fp32 | b16 | opt=basic · Lowest energy: mobilenetv3_large | torch.compile | fp16 | b16 → different optima (H2)
+- resnet18 b1: Best latency: resnet18 | ORT-CUDA | fp32 | b1 | opt=all · Lowest energy: resnet18 | ORT-CUDA | fp32 | b1 | opt=all → same optimum in this group
+- resnet18 b16: Best latency: resnet18 | torch.compile | fp16 | b16 · Lowest energy: resnet18 | torch.compile | fp16 | b16 → same optimum in this group
 
-## ORT 图优化等级对 J/inf 的影响（模型×batch 内跨 opt 极差）
+## Energy range across ORT graph optimization levels by model and batch size
 
-- mobilenetv3_large b1: ORT J/inf 跨 4 档图优化从 0.129865 到 0.132520 J （2.0% 相对极差）
-- mobilenetv3_large b16: ORT J/inf 跨 4 档图优化从 0.468604 到 0.473789 J （1.1% 相对极差）
-- resnet18 b1: ORT J/inf 跨 4 档图优化从 0.096902 到 0.099144 J （2.3% 相对极差）
-- resnet18 b16: ORT J/inf 跨 4 档图优化从 0.514979 到 0.522602 J （1.5% 相对极差）
+- mobilenetv3_large b1: ORT J/inf  across 4 graph optimization levels: 0.129865 to 0.132520 J  (2.0% relative range)
+- mobilenetv3_large b16: ORT J/inf  across 4 graph optimization levels: 0.468604 to 0.473789 J  (1.1% relative range)
+- resnet18 b1: ORT J/inf  across 4 graph optimization levels: 0.096902 to 0.099144 J  (2.3% relative range)
+- resnet18 b16: ORT J/inf  across 4 graph optimization levels: 0.514979 to 0.522602 J  (1.5% relative range)
 
-> DRAM 字节计数仍受平台权限限制时，本节以延迟/J/inf/EDP 的相对变化为口径。
+> DRAM counters were unavailable. Comparisons use relative changes in latency, energy per batch call and EDP.

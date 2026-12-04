@@ -1,10 +1,10 @@
-# 编译决策空间扫描汇总
+# Compilation decision-space scan
 
-> 每(模型,后端,精度,batch,图优化)含多次重复(rep)，下表为跨重复均值±std。
-> 能耗口径：J/inf(总)含静态；J/inf(净)扣除 idle；一个推理单元=一次 batch 调用。
-> static% = idle/平均功耗。
+> Each model, backend, precision, batch size and optimization level has repeated measurements. The table reports mean ± standard deviation.
+> Gross energy includes static power. Net energy subtracts idle power. Energy is per batch call.
+> Static share is idle power divided by mean power.
 
-| model | backend | prec | batch | opt | lat_ms | p95_ms | qps | P_w | idle_w | J/inf(总) | J/inf(净) | EDP | static% |
+| model | backend | prec | batch | opt | lat_ms | p95_ms | qps | P_w | idle_w | J/inf (gross) | J/inf (net) | EDP | static% |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | mobilenetv2 | ort-cuda | fp32 | b1 | 0 | 1.002 ± 0.002 | 1.038 | 997.0 | 100.44 | 54.98 | 0.100695 ± 0.001622 | 0.045584 | 0.000100947 | 54.8 |
 | mobilenetv2 | ort-cuda | fp32 | b1 | 1 | 0.973 ± 0.003 | 1.024 | 1026.9 | 104.33 | 62.56 | 0.101541 ± 0.001058 | 0.040654 | 0.000098825 | 60.0 |
@@ -55,22 +55,22 @@
 | vit_b_16 | torch-eager | fp32 | b1 | - | 4.176 ± 0.010 | 4.408 | 239.4 | 254.66 | 59.27 | 1.063373 ± 0.014999 | 0.815875 | 0.004440305 | 23.3 |
 | vit_b_16 | torch-eager | fp32 | b16 | - | 19.136 ± 0.136 | 19.380 | 52.3 | 394.90 | 60.62 | 7.555846 ± 0.101994 | 6.395826 | 0.144577475 | 15.4 |
 
-## 延迟最优 vs 能耗最优（跨配置，按模型×batch）
+## Latency and energy optima across configurations by model and batch size
 
-- mobilenetv2 b1: 延迟最优=mobilenetv2 | ORT-CUDA | fp32 | b1 | opt=basic，能耗最优=mobilenetv2 | ORT-CUDA | fp32 | b1 | opt=disable → H2 支持(延迟最优≠能耗最优)
-- mobilenetv2 b16: 延迟最优=mobilenetv2 | torch.compile | fp16 | b16，能耗最优=mobilenetv2 | torch.compile | fp16 | b16 → H2 未观察到
-- resnet50 b1: 延迟最优=resnet50 | ORT-CUDA | fp32 | b1 | opt=extended，能耗最优=resnet50 | torch.compile | fp16 | b1 → H2 支持(延迟最优≠能耗最优)
-- resnet50 b16: 延迟最优=resnet50 | torch.compile | fp16 | b16，能耗最优=resnet50 | torch.compile | fp16 | b16 → H2 未观察到
-- vit_b_16 b1: 延迟最优=vit_b_16 | ORT-CUDA | fp32 | b1 | opt=extended，能耗最优=vit_b_16 | torch.compile | fp16 | b1 → H2 支持(延迟最优≠能耗最优)
-- vit_b_16 b16: 延迟最优=vit_b_16 | torch-eager | fp16 | b16，能耗最优=vit_b_16 | torch-eager | fp16 | b16 → H2 未观察到
+- mobilenetv2 b1: Best latency: mobilenetv2 | ORT-CUDA | fp32 | b1 | opt=basic · Lowest energy: mobilenetv2 | ORT-CUDA | fp32 | b1 | opt=disable → different optima (H2)
+- mobilenetv2 b16: Best latency: mobilenetv2 | torch.compile | fp16 | b16 · Lowest energy: mobilenetv2 | torch.compile | fp16 | b16 → same optimum in this group
+- resnet50 b1: Best latency: resnet50 | ORT-CUDA | fp32 | b1 | opt=extended · Lowest energy: resnet50 | torch.compile | fp16 | b1 → different optima (H2)
+- resnet50 b16: Best latency: resnet50 | torch.compile | fp16 | b16 · Lowest energy: resnet50 | torch.compile | fp16 | b16 → same optimum in this group
+- vit_b_16 b1: Best latency: vit_b_16 | ORT-CUDA | fp32 | b1 | opt=extended · Lowest energy: vit_b_16 | torch.compile | fp16 | b1 → different optima (H2)
+- vit_b_16 b16: Best latency: vit_b_16 | torch-eager | fp16 | b16 · Lowest energy: vit_b_16 | torch-eager | fp16 | b16 → same optimum in this group
 
-## ORT 图优化等级对 J/inf 的影响（模型×batch 内跨 opt 极差）
+## Energy range across ORT graph optimization levels by model and batch size
 
-- mobilenetv2 b1: ORT J/inf 跨 4 档图优化从 0.100695 到 0.102862 J （2.2% 相对极差）
-- mobilenetv2 b16: ORT J/inf 跨 4 档图优化从 0.669551 到 0.675882 J （0.9% 相对极差）
-- resnet50 b1: ORT J/inf 跨 4 档图优化从 0.227630 到 0.229137 J （0.7% 相对极差）
-- resnet50 b16: ORT J/inf 跨 4 档图优化从 1.659557 到 1.679094 J （1.2% 相对极差）
-- vit_b_16 b1: ORT J/inf 跨 4 档图优化从 0.573841 到 0.716581 J （24.9% 相对极差）
-- vit_b_16 b16: ORT J/inf 跨 4 档图优化从 5.729295 到 6.684114 J （16.7% 相对极差）
+- mobilenetv2 b1: ORT J/inf  across 4 graph optimization levels: 0.100695 to 0.102862 J  (2.2% relative range)
+- mobilenetv2 b16: ORT J/inf  across 4 graph optimization levels: 0.669551 to 0.675882 J  (0.9% relative range)
+- resnet50 b1: ORT J/inf  across 4 graph optimization levels: 0.227630 to 0.229137 J  (0.7% relative range)
+- resnet50 b16: ORT J/inf  across 4 graph optimization levels: 1.659557 to 1.679094 J  (1.2% relative range)
+- vit_b_16 b1: ORT J/inf  across 4 graph optimization levels: 0.573841 to 0.716581 J  (24.9% relative range)
+- vit_b_16 b16: ORT J/inf  across 4 graph optimization levels: 5.729295 to 6.684114 J  (16.7% relative range)
 
-> DRAM 字节计数仍受平台权限限制时，本节以延迟/J/inf/EDP 的相对变化为口径。
+> DRAM counters were unavailable. Comparisons use relative changes in latency, energy per batch call and EDP.

@@ -15,8 +15,8 @@ ROOT = HERE.parent
 CODING = ROOT / "coding"
 GRAN = ["Graph", "Loop/Op", "Placement", "Power"]
 MECH = ["Analytical", "Learned", "AutoSearch", "Agentic"]
-LABEL = {"Graph": "计算图（Graph）", "Loop/Op": "循环/算子（Loop/Op）",
-         "Placement": "异构放置（Placement）", "Power": "功耗状态（Power）"}
+LABEL = {"Graph": "Computation graph", "Loop/Op": "Loop / operator",
+         "Placement": "Heterogeneous placement", "Power": "Power state"}
 
 
 def main():
@@ -33,14 +33,12 @@ def main():
     n = sum(grid.values())
 
     lines = [
-        "# 补充材料 S1 的 4×4 矩阵计数",
+        "# Supplement S1 decision matrix",
         "",
-        "> 计数口径：仅统计决策层级与机制均落在四类中的补充材料 S1 样本（$n={}$）。编码取自"
-        .format(n),
-        "> `coding-131-through-2026-11.csv`，包含 5 月基线与 6–11 月补充检索纳入的论文。",
-        "> 截止日期为 2026-11-30。计数脚本见 `matrix/count_matrix.py`。",
+        f"The matrix includes the {n} studies with a code on both axes.",
+        f"Source: [study-level coding](../coding/{filename}).",
         "",
-        "| 决策层级 | " + " | ".join(MECH) + " |",
+        "| Decision level | " + " | ".join(MECH) + " |",
         "|---|" + "---:|" * len(MECH),
     ]
     for g in GRAN:
@@ -55,12 +53,11 @@ def main():
         lines.append("| {} | {} |".format(LABEL[g], " | ".join(cells)))
     lines += [
         "",
-        "行合计：" + "、".join(
-            "{} {}".format(g, sum(grid[(g, m)] for m in MECH)) for g in GRAN) + "。",
+        "Row totals: " + ", ".join(
+            "{} {}".format(g, sum(grid[(g, m)] for m in MECH)) for g in GRAN) + ".",
         "",
-        "空格（计数为 0 且正文无代表）：Placement × Agentic、Power × Agentic。",
-        "$^{\\dagger}$ Graph × Agentic 计数为 0，但正文有非统计代表（agentic MLIR），",
-        "故不计为空格。",
+        "Graph, placement and power state have zero included agentic studies.",
+        "$^{\\dagger}$ Agentic MLIR is a graph-level example outside the statistical sample.",
         "",
     ]
     print("n =", n)

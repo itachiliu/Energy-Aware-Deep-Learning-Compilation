@@ -1,23 +1,15 @@
-# 2026 年预印本追踪清单（窗口内与窗口后）
+# 2026 preprint tracking for the May baseline
 
-> 本清单同时记录检索窗口内已经发现、但因预印本身份按排除标准 (v) 未进入
-> 120 篇统计样本的条目，以及 2026 年 5 月 31 日截止后出现的趋势性条目。
-> 这些条目均未进入统计样本；只有在正式版本可核验后才会重新判断是否纳入。
+These records track preprints found within and after the baseline search
+window. In the baseline, the first two were excluded at eligibility screening.
+The third was outside the baseline window. The [June–November screening ledger](update_2026-06-01_2026-11-30.csv)
+is authoritative for the subsequent search.
 
-- **MileStone**（arXiv:2605.23435，2026 年 5 月）：在检索窗口内识别，因属于
-  预印本而按排除标准 (v) 移出统计样本。该工作把通用图级 IR 上的编译相位排序
-  建模为多目标优化，用图神经网络预测执行时间、代码体积与能耗，并以强化学习
-  在用户能耗约束下求 Pareto 解，报告在相同能耗预算下最多缩短执行时间 45%。
-  其对象仍是通用编译器相位排序，但评测仍是研究原型。
+| Preprint | Baseline decision | Scope |
+| --- | --- | --- |
+| [MileStone](https://arxiv.org/abs/2605.23435) | Identified in May 2026 and excluded as a preprint | Models phase ordering on a graph IR as multi-objective optimization. It uses a graph neural network to predict runtime, code size and energy and reinforcement learning to search under an energy budget. The preprint reports up to 45% lower runtime at the same energy budget. |
+| [DualScale](https://arxiv.org/abs/2602.18755) | First posted in February 2026, updated in April and excluded as a preprint | Combines stage-aware placement and DVFS for disaggregated LLM inference serving. The decisions occur at serving time. |
+| [AutoPass](https://arxiv.org/abs/2606.20373) | Posted in June 2026 after the 31 May cutoff | Uses evidence-guided multi-agent tuning for compiler performance. The evaluation and reward focus on performance. |
 
-- **DualScale**（arXiv:2602.18755，2026 年 2 月首发、4 月更新）：同样在检索
-  窗口内识别，因属于预印本而按排除标准 (v) 移出统计样本。它把 prefill/decode
-  的阶段感知放置与细粒度 DVFS 联合起来，在分离式 LLM 推理服务中报告进一步
-  节能，但决策主体是服务期系统而非编译期目标函数。
-
-- **AutoPass**（arXiv:2606.20373，2026 年 6 月）：出现在 2026 年 5 月 31 日
-  检索截止之后，仅作为趋势观察，不进入统计样本与参考文献表。它把证据引导的
-  多智能体调优用于编译性能优化，但奖励与评测仍以性能为主，能耗尚未成为目标。
-
-这些条目与 PRISMA 的全文资格审查统计分开记录：PRISMA 的 120 篇上限只统计
-满足全部纳入标准并经正式出版核验的文献。
+The qualified baseline corpus contains 120 formally published or accepted
+studies. Later publication or acceptance is evaluated in the update records.

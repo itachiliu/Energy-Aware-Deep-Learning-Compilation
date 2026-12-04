@@ -1,6 +1,6 @@
-# 编译决策空间扫描汇总（36 配置 × 8 稳态窗口）
+# Compilation decision-space scan (36 configurations × 8 steady-state windows)
 
-> 能耗为 batch 调用口径；J/inf(net) 扣 idle；static% = idle/平均功耗。
+> Energy is per batch call. Net energy subtracts idle power. Static share is idle power divided by mean power.
 
 | model | stack | prec | batch | opt | lat_ms | p95 | J/gross | J/net | EDP | static% |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -41,24 +41,24 @@
 | vit_b_16 | torch-eager | fp16 | 16 | - | 6.4336 | 7.092 | 1.56691 | 1.329034 | 0.01008667 | 15.2 |
 | vit_b_16 | torch-eager | fp32 | 16 | - | 40.6358 | 40.9814 | 10.117337 | 8.594468 | 0.411126702 | 15 |
 
-## H2（每模型×batch：延迟最优 vs 能耗最优 gross vs EDP 最优）
+## H2: Latency, gross energy and EDP optima by model and batch size
 
-- mobilenetv2 b1: 延迟最优=ort-cuda/fp32/opt2/b1 1.7103 ms | 能耗最优=ort-cuda/fp32/opt2/b1 0.139711 J | EDP最优=ort-cuda/fp32/opt2/b1 | divergent=no
-- mobilenetv2 b16: 延迟最优=ort-cuda/fp32/opt2/b16 3.8063 ms | 能耗最优=torch-eager/fp16/eager/b16 0.457837 J | EDP最优=ort-cuda/fp32/opt2/b16 | divergent=YES
-- resnet50 b1: 延迟最优=ort-cuda/fp32/opt1/b1 3.4308 ms | 能耗最优=torch-eager/fp32/eager/b1 0.338223 J | EDP最优=ort-cuda/fp32/opt1/b1 | divergent=YES
-- resnet50 b16: 延迟最优=ort-cuda/fp32/opt2/b16 7.1454 ms | 能耗最优=torch-eager/fp16/eager/b16 1.070499 J | EDP最优=torch-eager/fp16/eager/b16 | divergent=YES
-- vit_b_16 b1: 延迟最优=ort-cuda/fp32/opt2/b1 2.8452 ms | 能耗最优=torch-eager/fp16/eager/b1 0.296325 J | EDP最优=ort-cuda/fp32/opt2/b1 | divergent=YES
-- vit_b_16 b16: 延迟最优=torch-eager/fp16/eager/b16 6.4336 ms | 能耗最优=torch-eager/fp16/eager/b16 1.56691 J | EDP最优=torch-eager/fp16/eager/b16 | divergent=no
+- mobilenetv2 b1: Best latency: ort-cuda/fp32/opt2/b1 1.7103 ms | Lowest energy: ort-cuda/fp32/opt2/b1 0.139711 J | Lowest EDP: ort-cuda/fp32/opt2/b1 | divergent=no
+- mobilenetv2 b16: Best latency: ort-cuda/fp32/opt2/b16 3.8063 ms | Lowest energy: torch-eager/fp16/eager/b16 0.457837 J | Lowest EDP: ort-cuda/fp32/opt2/b16 | divergent=YES
+- resnet50 b1: Best latency: ort-cuda/fp32/opt1/b1 3.4308 ms | Lowest energy: torch-eager/fp32/eager/b1 0.338223 J | Lowest EDP: ort-cuda/fp32/opt1/b1 | divergent=YES
+- resnet50 b16: Best latency: ort-cuda/fp32/opt2/b16 7.1454 ms | Lowest energy: torch-eager/fp16/eager/b16 1.070499 J | Lowest EDP: torch-eager/fp16/eager/b16 | divergent=YES
+- vit_b_16 b1: Best latency: ort-cuda/fp32/opt2/b1 2.8452 ms | Lowest energy: torch-eager/fp16/eager/b1 0.296325 J | Lowest EDP: ort-cuda/fp32/opt2/b1 | divergent=YES
+- vit_b_16 b16: Best latency: torch-eager/fp16/eager/b16 6.4336 ms | Lowest energy: torch-eager/fp16/eager/b16 1.56691 J | Lowest EDP: torch-eager/fp16/eager/b16 | divergent=no
 
-分歧配置数：4/6
+Divergent model–batch pairs: 4/6
 
-## ORT 图优化等级跨档极差（同模型×batch，J/inf gross）
+## Gross energy range across ORT graph optimization levels by model and batch size
 
-- mobilenetv2 b1: 0.139711–0.141686 J（极差 1.4%）
-- mobilenetv2 b16: 0.683959–0.704976 J（极差 3.1%）
-- resnet50 b1: 0.356954–0.398325 J（极差 11.6%）
-- resnet50 b16: 1.408680–1.445067 J（极差 2.6%）
-- vit_b_16 b1: 0.479194–0.528689 J（极差 10.3%）
-- vit_b_16 b16: 3.608707–4.690381 J（极差 30.0%）
+- mobilenetv2 b1: 0.139711–0.141686 J (relative range 1.4%)
+- mobilenetv2 b16: 0.683959–0.704976 J (relative range 3.1%)
+- resnet50 b1: 0.356954–0.398325 J (relative range 11.6%)
+- resnet50 b16: 1.408680–1.445067 J (relative range 2.6%)
+- vit_b_16 b1: 0.479194–0.528689 J (relative range 10.3%)
+- vit_b_16 b16: 3.608707–4.690381 J (relative range 30.0%)
 
-> 36 配置全部成功；环境：A100-PCIe-40GB，driver 535.104.12，8×20s，cp310cu122。
+> All 36 configurations completed. Environment: A100-PCIe-40GB · driver 535.104.12 · 8×20s · cp310cu122。

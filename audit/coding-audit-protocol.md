@@ -1,28 +1,21 @@
-# 补充材料 S1 双编码独立复核协议（30 条抽样）
+# Independent spot check of decision level and mechanism
 
-## 目的
+The 30-item check covers the eligibility and matrix evidence for the
+120-study May baseline. It is intended for a reviewer independent of the
+author team.
 
-为 120 篇纳入文献的“决策层级（Decision level）与机制（Mechanism）”编码提供一份非作者抽查，
-以支撑正文“矩阵空格”结论的可复核性。
+1. Open [the sample sheet](coding-audit-sample30.csv). The sample was selected
+   without replacement using seed 20260909.
+2. Leave `HeuristicGranularity` and `HeuristicMechanism` concealed. Fill
+   `IndependentGranularity` and `IndependentMechanism` using the rubric.
+   `Granularity` is the historical name for decision level. Use `Disagreement`
+   for notes if needed.
+3. Choose Graph, Loop/Op, Placement, Power or Other for decision level.
+   Choose Analytical, Learned, AutoSearch, Agentic or Other for mechanism.
+4. Run `python audit/audit_coding.py` to compute agreement and Cohen's κ
+   by field.
+5. If κ is below 0.6, review the disagreements, refine the rubric and repeat
+   the check with a new sample of 30 records.
 
-## 做法
-
-1. 使用 `coding-audit-sample30.csv`（固定种子 20260909 抽取，30/120，不重复）。
-2. 复核者**不查看** `HeuristicGranularity/HeuristicMechanism` 两列（历史字段名，
-   其中 `HeuristicGranularity` 表示决策层级），独立填写
-   `IndependentGranularity` 与 `IndependentMechanism`；可选填 `Disagreement` 备注。
-3. 编码选项：
-   - Decision level：Graph / Loop/Op / Placement / Power / Other
-   - Mechanism：Analytical / Learned / AutoSearch / Agentic / Other
-4. 回传后运行 `python supplements/audit_coding.py`，输出逐列一致率与 Cohen's $\kappa$。
-5. 若 $\kappa<0.6$：作者逐条回看分歧并修订编码规则，重抽 30 条再验一次。
-
-## 建议复核者
-
-与两位作者无共事关系的第三方（同学/同行）；记录姓名、日期与是否阅读过正文。
-
-## 输出
-
-- 填好的 `coding-audit-sample30.csv`；
-- `audit_coding.py` 输出的一致率/κ 报告；
-- 分歧清单（CSV 中 Disagreement 列）。
+Retain the completed sample sheet, the agreement report and any disagreement
+notes. Record the reviewer, date and whether they read the manuscript.

@@ -67,11 +67,11 @@ def main() -> int:
 
     agg_rows = []
     lines = [
-        "# 编译决策空间扫描汇总", "",
-        "> 每(模型,后端,精度,batch,图优化)含多次重复(rep)，下表为跨重复均值±std。",
-        "> 能耗口径：J/inf(总)含静态；J/inf(净)扣除 idle；一个推理单元=一次 batch 调用。",
-        "> static% = idle/平均功耗。", "",
-        "| model | backend | prec | batch | opt | lat_ms | p95_ms | qps | P_w | idle_w | J/inf(总) | J/inf(净) | EDP | static% |",
+        "# Compilation decision-space scan", "",
+        "The table reports mean ± standard deviation across repetitions.",
+        "Energy is per batch call. Gross energy includes static power. Net energy subtracts idle power.",
+        "Static share is idle power divided by mean power.", "",
+        "| model | backend | prec | batch | opt | lat_ms | p95_ms | qps | P_w | idle_w | J/inf (gross) | J/inf (net) | EDP | static% |",
         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for key, reps in sorted(groups.items()):
@@ -103,7 +103,7 @@ def main() -> int:
         })
 
     # H2 style check per (model, batch): best latency vs best energy gross
-    lines += ["", "## 延迟最优 vs 能耗最优（跨配置，按模型×batch）", ""]
+    lines += ["", "## Latency and energy optima by model and batch size", ""]
     for model in sorted({k[0] for k in groups}):
         for batch in sorted({k[3] for k in groups if k[0] == model}):
             items = []
@@ -118,11 +118,11 @@ def main() -> int:
                 continue
             best_lat = min(items, key=lambda it: it[1])
             best_eng = min(items, key=lambda it: it[2])
-            h2 = "支持(延迟最优≠能耗最优)" if best_lat[0] != best_eng[0] else "未观察到"
-            lines.append(f"- {model} b{batch}: 延迟最优={best_lat[0]}，能耗最优={best_eng[0]} → H2 {h2}")
+            h2 = "different optima" if best_lat[0] != best_eng[0] else "same optimum"
+            lines.append(f"- {model} b{batch}: Best latency: {best_lat[0]}. Lowest energy: {best_eng[0]}. H2: {h2}.")
 
     # Compiler-decision spread per (model, batch) among ORT opt levels
-    lines += ["", "## ORT 图优化等级对 J/inf 的影响（模型×batch 内跨 opt 极差）", ""]
+    lines += ["", "## Energy range across ORT graph optimization levels", ""]
     for model in sorted({k[0] for k in groups}):
         for batch in sorted({k[3] for k in groups if k[0] == model}):
             vals = []
@@ -134,16 +134,16 @@ def main() -> int:
             if len(vals) >= 2:
                 lo = min(v for _, v in vals)
                 hi = max(v for _, v in vals)
-                lines.append(f"- {model} b{batch}: ORT J/inf 跨 4 档图优化从 {lo:.6f} 到 {hi:.6f} J "
-                             f"（{(hi - lo) / lo * 100:.1f}% 相对极差）")
+                lines.append(f"- {model} b{batch}: {lo:.6f} to {hi:.6f} J per batch call "
+                             f"({(hi - lo) / lo * 100:.1f}% relative range).")
 
     if args.failures and Path(args.failures).exists():
-        lines += ["", "## 失败/跳过配置", ""]
+        lines += ["", "## Failed or skipped configurations", ""]
         lines.append("```text")
         lines.extend(Path(args.failures).read_text(encoding="utf-8").splitlines())
         lines.append("```")
 
-    lines += ["", "> DRAM 字节计数仍受平台权限限制时，本节以延迟/J/inf/EDP 的相对变化为口径。"]
+    lines += ["", "When DRAM counters are unavailable, use relative latency, energy per batch call and EDP."]
     text = "\n".join(lines) + "\n"
     Path(args.out).write_text(text, encoding="utf-8")
     if agg_rows:

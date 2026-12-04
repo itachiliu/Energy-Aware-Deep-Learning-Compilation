@@ -1,12 +1,10 @@
-# Evidence for the 0/21 result / 0/21 结果的证据
-
-## English
+# Evidence for production compiler objectives
 
 Table 2 of the paper compares 21 representative general-purpose and
-production-grade compilation and deployment stacks (19 independent projects)
-against a single criterion: whether an energy, power or EDP term enters the
-compile-time objective function, the search criterion or a pass decision.
-None of the 21 does, which is the **0/21** result.
+production compilation and deployment entries eligible by May 2026. An entry
+qualifies when public evidence identifies energy, power or EDP in a default
+compile-time objective, search criterion or pass decision. No entry met
+that criterion.
 
 `ecosystem-selection.md` records, for every row, the evidence hierarchy used
 (paper > official documentation > public source code), the exact documentation
@@ -18,16 +16,3 @@ continuous batching runtimes, 2026 preprints, and the Dynamo front end of
 
 The control group is the dedicated mapping and DSE toolchain: 6 of 6 write
 energy, power or EDP directly into the search objective.
-
-## 中文
-
-论文表 2 用同一判据对照 21 个代表性通用/生产级编译与部署栈（19 个独立项目）：
-energy/power/EDP 是否进入编译期目标函数、搜索准则或 pass 决策。21 个条目无一满足，
-即 **0/21**。
-
-`ecosystem-selection.md` 逐条记录了打标依据的优先级（论文 > 官方文档 > 公开源码）、
-可直接复核的文档或源码位置、运行时长时低功耗偏好与编译期目标的区分，以及考虑过
-但未入选的候选（vLLM 一类服务期连续批处理运行时、2026 预印本、`torch.compile` 的
-Dynamo 前端等）。
-
-对照组为专用 mapping / DSE 工具链：6 项中 6 项把 energy/power/EDP 直接写入搜索目标。
