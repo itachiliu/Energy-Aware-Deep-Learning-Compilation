@@ -1,10 +1,9 @@
 # x86-64 RTX 4090 scan
 
-The second platform was an RTX 4090 on an Ubuntu 22.04.5 x86-64 host with
-driver 580.82.07. The initial observed idle draw was 17 W and the power
-cap was 450 W. The published scan uses ORT CUDA, PyTorch eager and
-torch.compile with Inductor. TensorRT was unavailable on the tested host;
-its availability is unnecessary for reproducing the reported results.
+The reported x86-64 scans used an RTX 4090 with NVIDIA driver 580.105.08
+and a 450 W power cap. The run CSV records cold-idle power for each
+configuration. The reported execution paths are ORT CUDA, PyTorch eager
+and torch.compile with Inductor.
 
 Place this job directory under `~/job/`. Prepare an environment with
 working CUDA support in PyTorch and ONNX Runtime GPU, then pass its Python

@@ -47,3 +47,9 @@ first-hand because unprivileged access to the performance counters was refused
 on both platforms; the relevant mechanism attribution therefore rests on
 literature evidence. The GPUs used their default frequency policy. Temperature and SM clocks were
 monitored after warm-up.
+
+**Energy per GMAC.** The five-model comparison in Supplement S3 uses the
+RTX 4090 at batch size 1 with ORT CUDA FP32 and extended graph optimization.
+Use 0.22 GMACs for MobileNetV3-Large. Its archived `flops_approx_g` field
+records 0.44 GFLOPs using two operations per MAC. The other four entries in
+that comparison already use the nominal MAC count.
