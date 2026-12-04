@@ -4,10 +4,12 @@ Reproducibility materials for *A Survey of Energy-Aware Deep Learning Compilatio
 From Cost Models to Production Compiler Stacks* (Xincheng He et al.). The survey
 covers publications through **30 November 2026**.
 
-## Literature and screening
+## [Browse the 131 included papers](coding/literature-links.md)
 
-- [Publication links for the 131 included studies](coding/literature-links.md) ·
-  [CSV](coding/literature-links.csv)
+Find publication links by study ID, or [download the full index as a CSV](coding/literature-links.csv).
+
+## Coding and screening
+
 - [Study-level coding](coding/coding-131-through-2026-11.csv) and
   [coding guide](coding/README.md)
 - [Screening flow](methodology/prisma_counts-through-2026-11.csv),
