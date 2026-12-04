@@ -2,32 +2,30 @@
 
 ## English
 
-**Screening counts.** `prisma_counts.csv` holds the stage counts and the
-exclusion reasons behind the PRISMA flow diagram: 252 records after database
-search, 233 after deduplication, 172 after title and abstract screening, and 120
-after full-text assessment. The figure itself is drawn with the manuscript and
-is not duplicated in this repository.
+**Current flow.** [Combined stage counts](prisma_counts-through-2026-11.csv)
+give the May baseline, June–November update and combined counts shown in
+Figure 2. The baseline yielded 252 records through 31 May 2026, including
+214 from the database searches and 38 from backward and forward citation
+searches. [Baseline counts](prisma_counts.csv) give the stage breakdown.
 
-**Reconstructed queries.** The per-database queries shown in Appendix B of the
-paper are reproducible reconstructions from the keyword families and each
-platform's query syntax. The original search logs are not archived, and the
-per-database hit counts do not correspond directly to the 120 included papers.
+**June–November update.** The [candidate ledger](update_2026-06-01_2026-11-30.csv)
+contains 31 records from targeted searches of public sources and two from
+the native ACM Digital Library main query. Publisher pages, proceedings,
+institutional records and arXiv supported identification or verification.
+After version merging and screening, 11 studies were added. The combined
+corpus contains 131 studies through 30 November 2026. Study and candidate
+IDs are linked in the [current coding table](../coding/coding-131-through-2026-11.csv).
+Supplement S2 gives the query families and platform-specific syntax.
 
-**2026 preprint tracking.** The search window closes in May 2026.
-`2026-preprint-tracking.md` lists preprints identified within or after that
-window (MileStone, DualScale and AutoPass) and states how each is treated in the
-survey. All are excluded under criterion (v) until a formal version can be
-verified.
+**Preprint tracking.** [The historical record](2026-preprint-tracking.md) gives
+the preprint decisions for the May baseline. The update ledger records decisions
+through November using formally published or accepted versions for inclusion.
 
 ## 中文
 
-**筛选计数。** `prisma_counts.csv` 保存 PRISMA 流程图背后的阶段计数与排除理由：
-数据库检索后 252 条、去重后 233 条、标题摘要筛选后 172 条、全文资格审查后 120 条。
-图形本身随论文正文绘制，不在本仓库重复存放。
-
-**检索式。** 论文附录 B 的逐库检索式为按关键词族与各平台检索语法重建的复核版本；
-原始检索日志未存档，逐库命中数不直接对应最终纳入的 120 篇。
-
-**2026 年预印本追踪。** 检索窗口截至 2026 年 5 月。`2026-preprint-tracking.md`
-列出窗口内或此后识别到的预印本（MileStone、DualScale、AutoPass）及各自的处理
-方式。这些条目在正式版本可核验前均按排除标准 (v) 处理。
+**筛选流程。** [合并阶段计数](prisma_counts-through-2026-11.csv) 对应正文图 2。
+5 月基线识别 252 条记录并纳入 120 篇，详见[基线计数](prisma_counts.csv)。
+6–11 月的[筛选记录](update_2026-06-01_2026-11-30.csv)包含 31 条定向公开检索记录
+和 2 条 ACM Digital Library 原生检索记录，最终新增 11 篇。合并后纳入 131 篇，
+截止日期为 2026 年 11 月 30 日。补充材料 S2 保留关键词族和逐平台复核检索式。
+[预印本追踪](2026-preprint-tracking.md)留存 5 月基线的判定。

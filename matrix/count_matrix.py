@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 """Recount the 4x4 decision-level x mechanism matrix from the final coding.
 
-Reads coding/coding-120-final.csv, prints the counts and rewrites
-matrix/matrix-counts-4x4.md.
+Reads the 131-study coding table and rewrites matrix/matrix-counts-4x4.md.
+Pass --baseline to print the 120-study baseline counts without writing a file.
 
     python matrix/count_matrix.py
 """
+import argparse
 import csv
-from datetime import date
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -20,7 +20,11 @@ LABEL = {"Graph": "计算图（Graph）", "Loop/Op": "循环/算子（Loop/Op）
 
 
 def main():
-    with (CODING / "coding-120-final.csv").open(newline="", encoding="utf-8-sig") as f:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--baseline", action="store_true", help="Recount the May 2026 baseline")
+    args = parser.parse_args()
+    filename = "coding-120-final.csv" if args.baseline else "coding-131-through-2026-11.csv"
+    with (CODING / filename).open(newline="", encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f))
     grid = {(g, m): 0 for g in GRAN for m in MECH}
     for r in rows:
@@ -33,9 +37,8 @@ def main():
         "",
         "> 计数口径：仅统计决策层级与机制均落在四类中的补充材料 S1 样本（$n={}$）。编码取自"
         .format(n),
-        "> `coding-120-final.csv`，即两位编码者独立编码、经复议归并后的最终版本；",
-        "> 计数脚本见 `matrix/count_matrix.py`。版本：{}。".format(
-            date.today().isoformat()),
+        "> `coding-131-through-2026-11.csv`，包含 5 月基线与 6–11 月补充检索纳入的论文。",
+        "> 截止日期为 2026-11-30。计数脚本见 `matrix/count_matrix.py`。",
         "",
         "| 决策层级 | " + " | ".join(MECH) + " |",
         "|---|" + "---:|" * len(MECH),
@@ -60,14 +63,14 @@ def main():
         "故不计为空格。",
         "",
     ]
-    (HERE / "matrix-counts-4x4.md").write_text("\n".join(lines), encoding="utf-8")
-
     print("n =", n)
     print("      " + " ".join("{:>11}".format(m) for m in MECH))
     for g in GRAN:
         print("{:>10}".format(g),
               " ".join("{:>11}".format(grid[(g, m)]) for m in MECH))
-    print("wrote matrix/matrix-counts-4x4.md")
+    if not args.baseline:
+        (HERE / "matrix-counts-4x4.md").write_text("\n".join(lines), encoding="utf-8")
+        print("wrote matrix/matrix-counts-4x4.md")
     return 0
 
 

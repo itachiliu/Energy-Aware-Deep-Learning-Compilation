@@ -1,0 +1,8 @@
+stage,may_baseline,june_november_update,combined
+identified,252,33,285
+duplicates_and_versions_removed,19,3,22
+after_deduplication,233,30,263
+title_abstract_exclusions,61,8,69
+after_title_abstract_screening,172,22,194
+eligibility_exclusions,52,11,63
+included,120,11,131

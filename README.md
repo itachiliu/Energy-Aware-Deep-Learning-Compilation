@@ -4,21 +4,23 @@ Supporting material for the survey
 **"Energy-Aware Deep Learning Compilation: From Cost Models to Production
 Compiler Stacks"** (Xincheng HE et al.).
 
-The manuscript points to this repository as the home of its supplementary
-material, under the short name "the supplementary repository". A four-page
-index of the material is provided in both languages:
+The English manuscript covers the literature through **30 November 2026**.
+This repository contains the machine-readable corpus and screening counts for
+that version, together with the May 2026 baseline and its coding audit.
 
-- GitHub: <https://github.com/itachiliu/Energy-Aware-Deep-Learning-Compilation>
-- English: [`docs/supplementary-material-en.pdf`](docs/supplementary-material-en.pdf)
-- 中文：[`docs/supplementary-material-cn.pdf`](docs/supplementary-material-cn.pdf)
+- [131-study coding table](coding/coding-131-through-2026-11.csv)
+- [Combined screening flow](methodology/prisma_counts-through-2026-11.csv) and [33 screened update records](methodology/update_2026-06-01_2026-11-30.csv)
+- [73-study decision matrix](matrix/matrix-counts-4x4.md)
+- May baseline indexes: [English](docs/supplementary-material-en.pdf) · [中文](docs/supplementary-material-cn.pdf)
 
 ---
 
 ## 中文说明
 
 本仓库是综述论文《面向能效的深度学习编译综述：从代价模型到生产级编译栈》的
-支撑材料。正文中的补充材料指向本仓库（正文简称"配套 GitHub 仓库"），入口文档为
-[`docs/supplementary-material-cn.pdf`](docs/supplementary-material-cn.pdf)（4 页索引）。
+支撑材料。当前英文稿统计至 2026 年 11 月 30 日，纳入 131 篇，其中 120 篇来自 5 月基线、
+11 篇来自 6–11 月补充检索。73 篇同时落入两个分类轴。上方双语索引和编码一致性记录对应 5 月
+基线，当前分类矩阵与筛选记录见上方的数据文件。
 
 材料分八组：0/21 生态表证据、4×4 矩阵计数、文献编码与一致性记录、历史审计、
 独立抽查协议、最小验证实验、检索与筛选计数，以及 2026 年预印本追踪与复现环境。
@@ -35,13 +37,13 @@ index of the material is provided in both languages:
 
 | Path | What it contains | Where it supports the paper |
 |---|---|---|
-| `docs/` | Supplementary index document (PDF + LaTeX), Chinese and English | Every pointer to the supplementary repository |
-| `coding/` | Two-coder coding of the 120 included studies, the controlled vocabularies, the disagreement list and the adjudication records | Section 3; the Cohen's κ table; supplementary S1 |
-| `coding/kappa/` | κ computation, reconciliation merge, appendix synchronisation scripts and their reports | Section 3; reproducibility of supplementary S1 |
-| `audit/` | Rule-based historical coding, internal consistency audit, non-author spot-check protocol and sample | Section 3; the transparency statement |
-| `matrix/` | The 4×4 decision-level × mechanism counts, the empty-cell determination and the counting script | Section 3; `tab:matrix-counts` |
+| `docs/` | Bilingual supplementary indexes for the May baseline | Baseline archive |
+| `coding/` | 131-study coding table plus the independent coding and adjudication records for the 120-study May baseline | Section 3 and Supplement S1 |
+| `coding/kappa/` | Baseline κ computation, reconciliation merge, appendix synchronization scripts and reports | Section 3, May baseline agreement |
+| `audit/` | Historical coding and internal consistency audit, plus the non-author spot-check protocol and sample | Baseline archive |
+| `matrix/` | Current 4×4 decision-level × mechanism counts and the recount script | Section 3 and its decision matrix |
 | `ecosystem/` | Row-by-row evidence for the 21 production stacks and the 0/21 result, including excluded candidates | Section 2; Table 2 |
-| `methodology/` | PRISMA stage counts and the 2026 preprint tracking list | Figure 2; Section 3 |
+| `methodology/` | Baseline and combined stage counts, update ledger and historical preprint tracking | Figure 2 and Section 3 |
 | `experiment/` | Protocol, per-scan result tables, the archived per-run measurement logs, the configuration matrix, the measurement pipeline and the plotting scripts of the small-scale validation experiment | Section 4.1; Table 6; Figures 4–5 |
 
 The repository keeps the material the paper points to together with the
@@ -55,13 +57,14 @@ duplicated here.
 
 ## Key numbers in one place
 
-- **120** included studies, assigned to **10** controlled categories.
+- **131** included studies in **10** controlled categories, comprising
+  **120** baseline studies and **11** studies from the June–November update.
 - **0/21** production stacks write energy, power or EDP into the compile-time
   objective; the dedicated mapping/DSE control group is 6/6.
-- **4×4** matrix over decision level × mechanism: Graph 20, Loop/Op 28,
-  Placement 10, Power 10 (n = 68). Empty cells: Placement × Agentic and
+- **4×4** matrix over decision level × mechanism: Graph 20, Loop/Op 30,
+  Placement 11, Power 12 (n = 73). Empty cells: Placement × Agentic and
   Power × Agentic.
-- Two-coder Cohen's κ: category 0.77, decision level 0.66, mechanism 0.65,
+- Two-coder Cohen's κ for the **May baseline**: category 0.77, decision level 0.66, mechanism 0.65,
   object type 0.85. 96 disagreeing units, all resolved through two
   reconciliation rounds and a third criterion-first adjudication round.
 - Small-scale validation experiment: 36 runnable configurations on A100-PCIe,
@@ -70,20 +73,16 @@ duplicated here.
 ## How to re-run the analysis
 
 ```bash
-# 4x4 matrix counts from the final coding
+# Current 4x4 matrix from the 131-study coding table
 python matrix/count_matrix.py
 
-# merge the reconciliation records into the final coding
+# Recount the 68 baseline matrix entries
+python matrix/count_matrix.py --baseline
+
+# Baseline audit: merge the reconciliation records
 python coding/kappa/merge_reconciliation.py
 
-# push the final coding into supplementary S1 and its machine-readable mirror
-python coding/kappa/sync_appendix_from_final.py --write
-
-# check that the scope section, supplementary S1 and the counts agree
-python audit/audit_scope_appendix_consistency.py
-python audit/crosscheck_appendix.py
-
-# optional non-author spot check
+# Baseline audit: optional non-author spot check
 python audit/audit_coding.py
 ```
 
